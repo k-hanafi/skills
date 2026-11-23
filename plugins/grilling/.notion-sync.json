@@ -1,0 +1,16 @@
+{
+  "source": "notion",
+  "syncedBy": "notion-skills-github-sync",
+  "layoutVersion": 1,
+  "notion": {
+    "env": "prod",
+    "skillsDataSourceId": "42189182-6e3e-81c1-acae-000b568ede74",
+    "pluginId": "42189182-6e3e-814a-8397-e75b45c2b0ea",
+    "url": "https://www.notion.so/p/421891826e3e814a8397e75b45c2b0ea",
+    "versionId": "c4745fff27b00b9817a3bf7e83d7d1ea31a387612f482391761e9a5f3ab47004"
+  },
+  "plugin": {
+    "slug": "grilling",
+    "name": "grilling"
+  }
+}

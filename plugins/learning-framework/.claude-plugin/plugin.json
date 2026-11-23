@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "learning-framework",
+  "description": "Teach any concept using Why / Motivation → What → Example → Analysis (pros, cons, caveats). Keep examples in the Example section. Adapt depth and divide broad topics into cohesive lessons.",
+  "version": "1.0.0",
+  "author": {
+    "name": "learning-framework"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "source": "notion",
+  "syncedBy": "notion-skills-github-sync",
+  "layoutVersion": 1,
+  "notion": {
+    "env": "prod",
+    "skillsDataSourceId": "42189182-6e3e-81c1-acae-000b568ede74",
+    "pluginId": "42189182-6e3e-8171-9b65-e7c402e8dc55",
+    "url": "https://www.notion.so/p/421891826e3e81719b65e7c402e8dc55",
+    "versionId": "934e6a9ce56c54db116ee88dbdeaa5c2e63911efe9bc3db2e55d7a5e71d07a6c"
+  },
+  "plugin": {
+    "slug": "recall",
+    "name": "recall"
+  }
+}

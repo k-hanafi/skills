@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "k-mode",
+  "description": "Khaled's order for a code change. Understand the code with a read-only investigation, then how, why, teach, and recall, before any edit. Design with architect and his interrogate. Build with the feature, bug-fix, or refactoring playbook, then tdd, unslop, and no-comments. Use when he says k-mode or asks for a change in that order.",
+  "version": "1.0.0",
+  "author": {
+    "name": "k-mode"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "source": "notion",
+  "syncedBy": "notion-skills-github-sync",
+  "layoutVersion": 1,
+  "notion": {
+    "env": "prod",
+    "skillsDataSourceId": "42189182-6e3e-81c1-acae-000b568ede74",
+    "pluginId": "42189182-6e3e-8190-80a0-d428b39090e3",
+    "url": "https://www.notion.so/p/421891826e3e819080a0d428b39090e3",
+    "versionId": "d53df12040d4038311df6e314898044423c06e4d6e70d95178f6209e8f1d3143"
+  },
+  "plugin": {
+    "slug": "how",
+    "name": "how"
+  }
+}

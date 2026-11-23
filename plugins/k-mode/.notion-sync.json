@@ -1,0 +1,16 @@
+{
+  "source": "notion",
+  "syncedBy": "notion-skills-github-sync",
+  "layoutVersion": 1,
+  "notion": {
+    "env": "prod",
+    "skillsDataSourceId": "42189182-6e3e-81c1-acae-000b568ede74",
+    "pluginId": "42189182-6e3e-813c-8ff8-ea6824e6519f",
+    "url": "https://www.notion.so/p/421891826e3e813c8ff8ea6824e6519f",
+    "versionId": "177ee99511a140f6df37f02a1f81aac8b48e0756bb8290e350cb106d4b85f11c"
+  },
+  "plugin": {
+    "slug": "k-mode",
+    "name": "k-mode"
+  }
+}
