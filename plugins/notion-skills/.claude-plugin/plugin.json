@@ -1,9 +1,0 @@
-{
-  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "notion-skills",
-  "description": "Use at the start of every session, and whenever someone creates, edits, or saves a skill. The Notion Skills database is the source of truth for Khaled's skills.",
-  "version": "1.0.0",
-  "author": {
-    "name": "notion-skills"
-  }
-}
