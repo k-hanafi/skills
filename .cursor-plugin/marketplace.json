@@ -23,8 +23,8 @@
       "description": "Edit or create skills by updating their source in Notion (write-back via the Notion MCP)."
     },
     {
-      "name": "personal",
-      "source": "./plugins/personal",
+      "name": "personal-skills",
+      "source": "./plugins/personal-skills",
       "description": "Skills synced from Notion."
     }
   ]

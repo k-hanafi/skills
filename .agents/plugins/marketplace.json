@@ -41,10 +41,10 @@
       "category": "Productivity"
     },
     {
-      "name": "personal",
+      "name": "personal-skills",
       "source": {
         "source": "local",
-        "path": "./plugins/personal"
+        "path": "./plugins/personal-skills"
       },
       "policy": {
         "installation": "AVAILABLE",
