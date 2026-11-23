@@ -1,0 +1,16 @@
+{
+  "source": "notion",
+  "syncedBy": "notion-skills-github-sync",
+  "layoutVersion": 1,
+  "notion": {
+    "env": "prod",
+    "skillsDataSourceId": "42189182-6e3e-81c1-acae-000b568ede74",
+    "pluginId": "42189182-6e3e-81fd-ab4f-f1f602716532",
+    "url": "https://www.notion.so/p/421891826e3e81fdab4ff1f602716532",
+    "versionId": "f201e45376e48ff1b9526fe45c3be3264f1449da74a0d78d400e813b66b5c807"
+  },
+  "plugin": {
+    "slug": "meeting-notes",
+    "name": "Meeting Notes"
+  }
+}

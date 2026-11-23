@@ -1,0 +1,24 @@
+{
+  "name": "skills",
+  "owner": {
+    "name": "Skills Team"
+  },
+  "description": "Skills synced from Notion.",
+  "plugins": [
+    {
+      "name": "document-review",
+      "source": "./plugins/document-review",
+      "description": "Reviews documents for clarity, completeness, and consistency. Suggests improvements and flags potential issues."
+    },
+    {
+      "name": "meeting-notes",
+      "source": "./plugins/meeting-notes",
+      "description": "Helps structure and summarize meeting notes, capturing key decisions, action items, and follow-ups."
+    },
+    {
+      "name": "notion-skills-updater",
+      "source": "./plugins/notion-skills-updater",
+      "description": "Edit or create skills by updating their source in Notion (write-back via the Notion MCP)."
+    }
+  ]
+}

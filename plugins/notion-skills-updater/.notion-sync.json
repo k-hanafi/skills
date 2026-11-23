@@ -1,0 +1,16 @@
+{
+  "source": "notion",
+  "syncedBy": "notion-skills-github-sync",
+  "layoutVersion": 1,
+  "notion": {
+    "env": "prod",
+    "skillsDataSourceId": "42189182-6e3e-81c1-acae-000b568ede74",
+    "pluginId": "c0a7ee54-5ae7-4f28-9739-16a8bf2cd958",
+    "url": "https://www.notion.so/p/c0a7ee545ae74f28973916a8bf2cd958",
+    "versionId": "ca2188e49aac48cf849763e076455c5850d896804d99937a69136228ec02cd2b"
+  },
+  "plugin": {
+    "slug": "notion-skills-updater",
+    "name": "notion-skills-updater"
+  }
+}

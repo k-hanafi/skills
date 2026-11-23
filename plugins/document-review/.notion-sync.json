@@ -1,0 +1,16 @@
+{
+  "source": "notion",
+  "syncedBy": "notion-skills-github-sync",
+  "layoutVersion": 1,
+  "notion": {
+    "env": "prod",
+    "skillsDataSourceId": "42189182-6e3e-81c1-acae-000b568ede74",
+    "pluginId": "42189182-6e3e-8137-af46-d9023b48a360",
+    "url": "https://www.notion.so/p/421891826e3e8137af46d9023b48a360",
+    "versionId": "f2f6e38b53c9799482282f00a6beafc569596d6a840960e2f9a857dbf7bfc0f2"
+  },
+  "plugin": {
+    "slug": "document-review",
+    "name": "Document Review"
+  }
+}
