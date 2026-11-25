@@ -29,6 +29,18 @@
       "category": "Productivity"
     },
     {
+      "name": "codex",
+      "source": {
+        "source": "local",
+        "path": "./plugins/codex"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
       "name": "document-review",
       "source": {
         "source": "local",
@@ -177,6 +189,18 @@
       "source": {
         "source": "local",
         "path": "./plugins/notion-skills-updater"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "personal",
+      "source": {
+        "source": "local",
+        "path": "./plugins/personal"
       },
       "policy": {
         "installation": "AVAILABLE",

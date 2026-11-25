@@ -1,0 +1,5 @@
+{
+	"$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+	"name": "codex",
+	"description": "Starts the Codex CLI with model astra at high reasoning effort. Use when the user says /codex, Codex, codex cli, astra, or asks to spin up Codex."
+}

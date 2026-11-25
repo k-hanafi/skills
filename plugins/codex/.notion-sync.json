@@ -1,0 +1,16 @@
+{
+  "source": "notion",
+  "syncedBy": "notion-skills-github-sync",
+  "layoutVersion": 1,
+  "notion": {
+    "env": "prod",
+    "skillsDataSourceId": "42189182-6e3e-81c1-acae-000b568ede74",
+    "pluginId": "42389182-6e3e-8178-8117-c9ea75647ae0",
+    "url": "https://www.notion.so/p/423891826e3e81788117c9ea75647ae0",
+    "versionId": "5148cd15e6191e8c87e8d8d6c3d5f94fa5691d7b05b5ceaf0d6669fb41926084"
+  },
+  "plugin": {
+    "slug": "codex",
+    "name": "codex"
+  }
+}

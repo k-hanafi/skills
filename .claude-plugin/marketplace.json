@@ -16,6 +16,11 @@
       "description": "Use when Khaled asks for a bottoms-up explanation, says he wants to get it on one read, or names this skill. Explain from the smallest real piece up to the whole, in plain English. Skip code edits, status updates, and one-fact lookups."
     },
     {
+      "name": "codex",
+      "source": "./plugins/codex",
+      "description": "Starts the Codex CLI with model astra at high reasoning effort. Use when the user says /codex, Codex, codex cli, astra, or asks to spin up Codex."
+    },
+    {
       "name": "document-review",
       "source": "./plugins/document-review",
       "description": "Reviews documents for clarity, completeness, and consistency. Suggests improvements and flags potential issues."
@@ -79,6 +84,11 @@
       "name": "notion-skills-updater",
       "source": "./plugins/notion-skills-updater",
       "description": "Edit or create skills by updating their source in Notion (write-back via the Notion MCP)."
+    },
+    {
+      "name": "personal",
+      "source": "./plugins/personal",
+      "description": "Skills synced from Notion."
     },
     {
       "name": "personal-skills",
