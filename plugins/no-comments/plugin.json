@@ -1,0 +1,5 @@
+{
+	"$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+	"name": "no-comments",
+	"description": "Spawn Comment Sicko, fix accepted findings, and offer encodings for claimed constraints."
+}

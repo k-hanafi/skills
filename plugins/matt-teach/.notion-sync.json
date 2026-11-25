@@ -1,0 +1,16 @@
+{
+  "source": "notion",
+  "syncedBy": "notion-skills-github-sync",
+  "layoutVersion": 1,
+  "notion": {
+    "env": "prod",
+    "skillsDataSourceId": "42189182-6e3e-81c1-acae-000b568ede74",
+    "pluginId": "40489182-6e3e-8178-ba7f-f963b1157646",
+    "url": "https://www.notion.so/p/404891826e3e8178ba7ff963b1157646",
+    "versionId": "a6c36b6e5a4974479314ffe86acb20b3e9fc97f0ec05ab2832e8543abb23f4a5"
+  },
+  "plugin": {
+    "slug": "matt-teach",
+    "name": "matt-teach"
+  }
+}

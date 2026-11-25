@@ -6,14 +6,74 @@
   "description": "Skills synced from Notion.",
   "plugins": [
     {
+      "name": "architect",
+      "source": "./plugins/architect",
+      "description": "Sketch types, signatures, and module structure before code, then stay in the loop while implementation fills in. Use for /architect, 'architect this', 'design this', or non-trivial work where jumping to code would lock in the wrong shape."
+    },
+    {
+      "name": "bottoms-up-explanation",
+      "source": "./plugins/bottoms-up-explanation",
+      "description": "Use when Khaled asks for a bottoms-up explanation, says he wants to get it on one read, or names this skill. Explain from the smallest real piece up to the whole, in plain English. Skip code edits, status updates, and one-fact lookups."
+    },
+    {
       "name": "document-review",
       "source": "./plugins/document-review",
       "description": "Reviews documents for clarity, completeness, and consistency. Suggests improvements and flags potential issues."
     },
     {
+      "name": "domain-modeling",
+      "source": "./plugins/domain-modeling",
+      "description": "Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR."
+    },
+    {
+      "name": "grill-with-docs",
+      "source": "./plugins/grill-with-docs",
+      "description": "A relentless interview to sharpen a plan or design, which also creates docs (ADR's and glossary) as we go."
+    },
+    {
+      "name": "grilling",
+      "source": "./plugins/grilling",
+      "description": "Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, or uses any 'grill' trigger phrases."
+    },
+    {
+      "name": "how",
+      "source": "./plugins/how",
+      "description": "Use for \\\"how does X work\\\", code walkthroughs before changing something, and placement / ownership / layering questions (\\\"where should this live\\\", \\\"which package owns this\\\", \\\"is this the right layer\\\"). Explains subsystem architecture, runtime flow, onboarding mental models. Use why for motivation."
+    },
+    {
+      "name": "interrogate",
+      "source": "./plugins/interrogate",
+      "description": "Use for \\\"interrogate\\\", \\\"adversarial review\\\", \\\"multi-model review\\\", \\\"challenge this\\\", \\\"stress test this code\\\", \\\"find blind spots\\\", or \\\"tear this apart\\\". Multiple LLM reviewers challenge changes from independent angles. After the verdict, implement every Act on finding in one commit on the pull request branch."
+    },
+    {
+      "name": "k-mode",
+      "source": "./plugins/k-mode",
+      "description": "Khaled's order for a code change. Understand the code with a read-only investigation, then how, why, teach, and recall, before any edit. Design with architect and his interrogate. Build with the feature, bug-fix, or refactoring playbook, then tdd, unslop, and no-comments. Use when he says k-mode or asks for a change in that order."
+    },
+    {
+      "name": "learning-framework",
+      "source": "./plugins/learning-framework",
+      "description": "Teach any concept using Why / Motivation → What → Example → Analysis (pros, cons, caveats). Keep examples in the Example section. Adapt depth and divide broad topics into cohesive lessons."
+    },
+    {
+      "name": "matt-teach",
+      "source": "./plugins/matt-teach",
+      "description": "Matt Pocock's teach skill. Teach a concept across sessions in a teaching workspace. Use when Khaled asks for Matt's teach, or to learn a topic over multiple sessions."
+    },
+    {
       "name": "meeting-notes",
       "source": "./plugins/meeting-notes",
       "description": "Helps structure and summarize meeting notes, capturing key decisions, action items, and follow-ups."
+    },
+    {
+      "name": "no-comments",
+      "source": "./plugins/no-comments",
+      "description": "Spawn Comment Sicko, fix accepted findings, and offer encodings for claimed constraints."
+    },
+    {
+      "name": "notion-skills",
+      "source": "./plugins/notion-skills",
+      "description": "Use at the start of every session, and whenever someone creates, edits, or saves a skill. The Notion Skills database is the source of truth for Khaled's skills."
     },
     {
       "name": "notion-skills-updater",
@@ -24,6 +84,46 @@
       "name": "personal-skills",
       "source": "./plugins/personal-skills",
       "description": "Skills synced from Notion."
+    },
+    {
+      "name": "recall",
+      "source": "./plugins/recall",
+      "description": "Reconstruct your recent working context from your own chat history, live state, and the shared record (user reports, prior fixes, incidents), then hand back a tight current-state brief. Use for 'recall my work on X', 'catch me up', 'what have I been working on', 'where did I leave off', before starting or resuming work."
+    },
+    {
+      "name": "sota-research",
+      "source": "./plugins/sota-research",
+      "description": "Research online how frontier engineers actually do a practice, then explain that state of the art and map it onto the current project. Use when the user asks how frontier engineers, frontier startups, frontier labs, FDEs, or world-class AI engineers do something; asks for the state of the art or the status quo workflow; says \"research online\", \"look this up\", \"from the lens of\", or \"how do they actually build\"; or wants a clear explanation of industry practice before deciding how to build. On deep AI or software-architecture questions, search arXiv. On startup-team, AI-services, FDE, or client-scoping questions, research how seed/Series A teams actually break down and ship the work, not only how labs publish methods. Not for implementing a pattern they already named, and not for a vendor bake-off unless they asked for the market map. Former name: frontier-state-of-the-art-research."
+    },
+    {
+      "name": "tdd",
+      "source": "./plugins/tdd",
+      "description": "Use only when the user explicitly asks for TDD, a failing test, or a regression test, OR when the bug has an obvious cheap local test target. Skip when the test path is unclear, expensive, integration-heavy, or not requested."
+    },
+    {
+      "name": "teach",
+      "source": "./plugins/teach",
+      "description": "Explain a body of work plainly so a person actually understands it. Runs the `how` and `why` skills and weaves what they find into one clear explanation. Use for 'teach me this', 'help me really understand X', 'explain this change or subsystem to me'."
+    },
+    {
+      "name": "technical-writing",
+      "source": "./plugins/technical-writing",
+      "description": "Layered technical-writing standard: Diátaxis structure, Google developer style sentences, STE instruction rules, Global English syntax. Use for /technical-writing or when writing or reviewing docs, RFCs, readmes, PR descriptions, commit messages, review comments, or issue comments."
+    },
+    {
+      "name": "unslop",
+      "source": "./plugins/unslop",
+      "description": "Cut AI tells from any writing."
+    },
+    {
+      "name": "wayfinder",
+      "source": "./plugins/wayfinder",
+      "description": "Plan a huge chunk of work (more than one agent session can hold) as a shared map of decision tickets on your issue tracker, and resolve them one at a time until the way to the destination is clear."
+    },
+    {
+      "name": "why",
+      "source": "./plugins/why",
+      "description": "Use for 'why does X work this way', 'why we picked Y', design rationale, regressions, postmortems, or data-backed thresholds. Discovers available MCPs and queries each evidence category (source control, issue tracker, long-form docs, real-time chat, infrastructure observability, error tracking, product analytics warehouse) in parallel, then returns a cited read on decisions and tradeoffs. Use how for runtime behavior."
     }
   ]
 }

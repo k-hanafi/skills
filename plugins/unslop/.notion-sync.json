@@ -1,0 +1,16 @@
+{
+  "source": "notion",
+  "syncedBy": "notion-skills-github-sync",
+  "layoutVersion": 1,
+  "notion": {
+    "env": "prod",
+    "skillsDataSourceId": "42189182-6e3e-81c1-acae-000b568ede74",
+    "pluginId": "40489182-6e3e-81c2-9e73-f4c1cda47c82",
+    "url": "https://www.notion.so/p/404891826e3e81c29e73f4c1cda47c82",
+    "versionId": "d3a2345ad8886d790a74c770a043301e5b302f1206ba3fba9ea192ee1e4ea418"
+  },
+  "plugin": {
+    "slug": "unslop",
+    "name": "unslop"
+  }
+}

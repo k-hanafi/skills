@@ -1,0 +1,4 @@
+disable-model-invocation: true
+argument-hint: "What would you like to learn about?"
+  notion_page_id: 420a1217-667e-8178-8d08-c938383a6f4b
+  notion_version_id: fb69fc2153987bdcd295ad6c0bc5e35af28aad5de23918dd0dbd7dc217eab2f5

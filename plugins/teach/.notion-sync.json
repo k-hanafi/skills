@@ -1,0 +1,16 @@
+{
+  "source": "notion",
+  "syncedBy": "notion-skills-github-sync",
+  "layoutVersion": 1,
+  "notion": {
+    "env": "prod",
+    "skillsDataSourceId": "42189182-6e3e-81c1-acae-000b568ede74",
+    "pluginId": "40489182-6e3e-8117-88b7-f97706aac517",
+    "url": "https://www.notion.so/p/404891826e3e811788b7f97706aac517",
+    "versionId": "ffc64722d617118e3e8408af6c3dbbc3fa092559ef3c43b56cf240d0f60a65f0"
+  },
+  "plugin": {
+    "slug": "teach",
+    "name": "teach"
+  }
+}

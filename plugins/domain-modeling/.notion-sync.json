@@ -1,0 +1,16 @@
+{
+  "source": "notion",
+  "syncedBy": "notion-skills-github-sync",
+  "layoutVersion": 1,
+  "notion": {
+    "env": "prod",
+    "skillsDataSourceId": "42189182-6e3e-81c1-acae-000b568ede74",
+    "pluginId": "40489182-6e3e-810d-9815-d058745e6da0",
+    "url": "https://www.notion.so/p/404891826e3e810d9815d058745e6da0",
+    "versionId": "d8b9e42cc9e262f712ddfe17b89085a954ad889a8fe4749db86137ab5631e9e4"
+  },
+  "plugin": {
+    "slug": "domain-modeling",
+    "name": "domain-modeling"
+  }
+}

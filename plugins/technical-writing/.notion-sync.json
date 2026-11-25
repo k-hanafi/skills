@@ -1,0 +1,16 @@
+{
+  "source": "notion",
+  "syncedBy": "notion-skills-github-sync",
+  "layoutVersion": 1,
+  "notion": {
+    "env": "prod",
+    "skillsDataSourceId": "42189182-6e3e-81c1-acae-000b568ede74",
+    "pluginId": "42089182-6e3e-818e-a0a4-f103d5de860b",
+    "url": "https://www.notion.so/p/420891826e3e818ea0a4f103d5de860b",
+    "versionId": "7fc26e0c022dd30cdaa17596a94924f837d1605e465b1fc8deb3a442b9549724"
+  },
+  "plugin": {
+    "slug": "technical-writing",
+    "name": "technical-writing"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "source": "notion",
+  "syncedBy": "notion-skills-github-sync",
+  "layoutVersion": 1,
+  "notion": {
+    "env": "prod",
+    "skillsDataSourceId": "42189182-6e3e-81c1-acae-000b568ede74",
+    "pluginId": "42289182-6e3e-819d-bf37-df2601065214",
+    "url": "https://www.notion.so/p/422891826e3e819dbf37df2601065214",
+    "versionId": "f841b9b014c16790a1a15ae11013ba72d6f33f567e0951338b85248a0cd49c8a"
+  },
+  "plugin": {
+    "slug": "bottoms-up-explanation",
+    "name": "bottoms-up-explanation"
+  }
+}
