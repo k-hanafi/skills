@@ -103,6 +103,11 @@
       "description": "Reconstruct your recent working context from your own chat history, live state, and the shared record (user reports, prior fixes, incidents), then hand back a tight current-state brief. Use for 'recall my work on X', 'catch me up', 'what have I been working on', 'where did I leave off', before starting or resuming work."
     },
     {
+      "name": "sharpen",
+      "source": "./plugins/sharpen",
+      "description": "Make a task deeper, not bigger, then rewrite the prompt. Use for /sharpen."
+    },
+    {
       "name": "sota-research",
       "source": "./plugins/sota-research",
       "description": "Research online how frontier engineers actually do a practice, then explain that state of the art and map it onto the current project. Use when the user asks how frontier engineers, frontier startups, frontier labs, FDEs, or world-class AI engineers do something; asks for the state of the art or the status quo workflow; says \"research online\", \"look this up\", \"from the lens of\", or \"how do they actually build\"; or wants a clear explanation of industry practice before deciding how to build. On deep AI or software-architecture questions, search arXiv. On startup-team, AI-services, FDE, or client-scoping questions, research how seed/Series A teams actually break down and ship the work, not only how labs publish methods. Not for implementing a pattern they already named, and not for a vendor bake-off unless they asked for the market map. Former name: frontier-state-of-the-art-research."
