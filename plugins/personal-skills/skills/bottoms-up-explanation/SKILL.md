@@ -3,7 +3,7 @@ name: |-
   bottoms-up-explanation
 description: |-
   Use when Khaled asks for a bottoms-up explanation, says he wants to get it on one read, or names this skill. Explain from the smallest real piece up to the whole, in plain English. Skip code edits, status updates, and one-fact lookups.
-notion_page_id: 42389182-6e3e-8139-ab77-d6fb8b322925
+notion_page_id: 42289182-6e3e-819d-bf37-df2601065214
 ---
 
 # Bottoms-up explanation

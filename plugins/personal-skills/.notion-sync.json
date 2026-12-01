@@ -4,10 +4,10 @@
   "layoutVersion": 1,
   "notion": {
     "env": "prod",
-    "skillsDataSourceId": "42189182-6e3e-81c1-acae-000b568ede74",
-    "pluginId": "92f6c60e-9458-48b6-b247-047c67e14361",
-    "url": "https://www.notion.so/p/92f6c60e945848b6b247047c67e14361",
-    "versionId": "cf7658cce02a229dcf3a0424c44d773419fecc4ce4d090ee67ca2f72cd18e921"
+    "skillsDataSourceId": "f6faf715-4fdd-4bc7-91ee-ab6df235e56e",
+    "pluginId": "09d2e932-e897-4be1-a47b-42aef75d01b5",
+    "url": "https://www.notion.so/p/09d2e932e8974be1a47b42aef75d01b5",
+    "versionId": "1081719601345664d149e59e7c2e45255f40dc2dadf5dbdfe48494587ebb3dec"
   },
   "plugin": {
     "slug": "personal-skills",

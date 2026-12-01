@@ -1,5 +1,0 @@
-{
-	"$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-	"name": "matt-teach",
-	"description": "Matt Pocock's teach skill. Teach a concept across sessions in a teaching workspace. Use when Khaled asks for Matt's teach, or to learn a topic over multiple sessions."
-}
