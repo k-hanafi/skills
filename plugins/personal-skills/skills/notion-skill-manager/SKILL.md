@@ -62,11 +62,10 @@ Body rules:
 
 - Plain Markdown. No frontmatter block. Start with the first instruction line.
 - Real newlines. One list item per line. Fenced code blocks for code.
-- Never put a backslash before backticks, underscores, or periods. Never use <code>
-</code>.
+- Never put a backslash before backticks, underscores, or periods. Never use HTML tags.
 - Never add a `cursor-frontmatter.yml` section to the body. It would ship as literal text.
 - No em-dashes, no emojis.
-- No tables. Put file names, placeholders, and arrows inside backticks. Notion links bare file names and escapes angle brackets.
+- No tables. Put file names, placeholders, arrows, and words with underscores inside backticks. Notion links bare file names and escapes angle brackets and underscores.
 
 Files rules:
 
@@ -84,50 +83,50 @@ FILES procedure (token path, replaces the body write steps):
 ## ADD checklist
 
 1. Derive the slug from Khaled's words using the slug rules. Write the Description and the full body.
-2. Run `skill-sync.sh version` and keep the output as BEFORE\_VERSION.
-3. List every row title in the DB. Keep the count as ROWS\_BEFORE.
+2. Run `skill-sync.sh version` and keep the output as `BEFORE_VERSION`.
+3. List every row title in the DB. Keep the count as `ROWS_BEFORE`.
    - If a row has the same slug, STOP the ADD and run the UPDATE checklist on that row. Tell Khaled once: "A skill named SLUG already exists, so I am updating it."
    - Failure: if the query errors, retry once. If it still fails, report the error text and stop. Do not create anything.
-4. Create the row with `Skill name` = slug and `Description` = description. Leave `Tags` and `Files` empty. No icon. Keep the page id as PAGE\_ID and the page url.
-   - Failure: on any error, list rows again. If the row exists, continue with its PAGE\_ID. If not, report the error and stop.
-5. Write the body. If the skill has extra files and `NOTION_TOKEN=ok`, run the FILES procedure instead. Otherwise use replace content on PAGE\_ID (Path M can pass the body as `content` in step 4).
+4. Create the row with `Skill name` = slug and `Description` = description. Leave `Tags` and `Files` empty. No icon. Keep the page id as `PAGE_ID` and the page url.
+   - Failure: on any error, list rows again. If the row exists, continue with its `PAGE_ID`. If not, report the error and stop.
+5. Write the body. If the skill has extra files and `NOTION_TOKEN=ok`, run the FILES procedure instead. Otherwise use replace content on `PAGE_ID` (Path M can pass the body as `content` in step 4).
    - Failure: if the write errors, retry once, then report and stop. A row with an empty body must not be synced.
 6. Read the body back and compare it to what you wrote, ignoring blank lines and leading whitespace. Outside code blocks there must be no new backslashes and no new links.
    - Failure: rewrite once. If it still differs, report both texts and stop.
 7. Trigger: run `skill-sync.sh trigger <slug> add`. Keep `TRIGGER_COMMIT`, `RUN_URL`, `RESULT`.
    - Exit 0: continue.
    - Exit 4 with `HINT=notion_lag`: Notion has not indexed the row yet. Wait 60 seconds and run step 7 once more. If it fails again, report the log tail and stop.
-   - Exit 4 without the hint: report the log tail and RUN\_URL. Do not retry. Stop.
+   - Exit 4 without the hint: report the log tail and `RUN_URL`. Do not retry. Stop.
    - Exit 6 (a newer run replaced it): wait for the run printed in NOTE and use it as the result. If it fails, apply the exit 4 rules.
-   - Exit 5 (still running after 12 minutes): report RUN\_URL as still running and stop. Do not trigger again.
+   - Exit 5 (still running after 12 minutes): report `RUN_URL` as still running and stop. Do not trigger again.
    - Exit 2 or 3: report the output and stop. Exit 3 after the dispatch fallback means the trigger is not wired. Say so.
-8. Verify: run `skill-sync.sh verify <slug> "<first line of the body>"`. Keep `SKILLS_COMMIT_URL`, `PLUGIN_VERSION` as AFTER\_VERSION, and `SKILL_COUNT`.
-   - Pass when `VERIFY=ok`, AFTER\_VERSION is higher than BEFORE\_VERSION, and SKILL\_COUNT equals ROWS\_BEFORE + 1.
-   - Otherwise report slug, PAGE\_ID, both versions, SKILL\_COUNT, and RUN\_URL, and stop.
+8. Verify: run `skill-sync.sh verify <slug> "<first line of the body>"`. Keep `SKILLS_COMMIT_URL`, `PLUGIN_VERSION` as `AFTER_VERSION`, and `SKILL_COUNT`.
+   - Pass when `VERIFY=ok`, `AFTER_VERSION` is higher than `BEFORE_VERSION`, and `SKILL_COUNT` equals `ROWS_BEFORE` + 1.
+   - Otherwise report slug, `PAGE_ID`, both versions, `SKILL_COUNT`, and `RUN_URL`, and stop.
 9. Report to Khaled in this shape, nothing more:
-   - Added `<slug>`. Notion page: PAGE\_URL.
-   - Trigger commit: TRIGGER\_COMMIT. Sync run: RUN\_URL (success).
-   - Skills commit: SKILLS\_COMMIT\_URL. Version: BEFORE\_VERSION to AFTER\_VERSION.
+   - Added `<slug>`. Notion page: `PAGE_URL`.
+   - Trigger commit: `TRIGGER_COMMIT`. Sync run: `RUN_URL` (success).
+   - Skills commit: `SKILLS_COMMIT_URL`. Version: `BEFORE_VERSION` to `AFTER_VERSION`.
    - Refresh line from step 10.
 10. Refresh line, because the version went up: "Cursor updates on its own from the marketplace. Codex: run `codex plugin marketplace upgrade`, then restart Codex."
 
 ## UPDATE checklist
 
 1. Write down the exact change Khaled asked for. If he gave no concrete change, ask one question, then continue.
-2. Run `skill-sync.sh version` and keep the output as BEFORE\_VERSION.
-3. Find the row whose `Skill name` equals the slug. Keep PAGE\_ID, the page url, and the row count as ROWS\_BEFORE.
+2. Run `skill-sync.sh version` and keep the output as `BEFORE_VERSION`.
+3. Find the row whose `Skill name` equals the slug. Keep `PAGE_ID`, the page url, and the row count as `ROWS_BEFORE`.
    - If no row matches, STOP the UPDATE and run the ADD checklist. Tell Khaled once: "No skill named SLUG exists, so I am adding it."
    - If the query errors, retry once, then report and stop.
-4. Read the current body and Description. Save them as OLD\_BODY and OLD\_DESC.
-5. Build NEW\_BODY and NEW\_DESC. Change only what Khaled asked for. Copy every other line exactly. Apply the rules above. Never rename the skill. If Khaled asks for a rename, tell him a rename is out of scope and stop.
-6. Write NEW\_BODY with replace content on PAGE\_ID, or run the FILES procedure if the change touches attached files. Write NEW\_DESC only if it changed.
-   - Failure: retry once. If it still errors, restore OLD\_BODY and OLD\_DESC, report, and stop.
-7. Read the body back and compare to OLD\_BODY, ignoring blank lines and leading whitespace. Every difference must be a line Khaled asked to change, with no new backslashes or links outside code blocks.
-   - Failure: rewrite once. If it still differs, restore OLD\_BODY, report, and stop.
+4. Read the current body and Description. Save them as `OLD_BODY` and `OLD_DESC`.
+5. Build `NEW_BODY` and `NEW_DESC`. Change only what Khaled asked for. Copy every other line exactly. Apply the rules above. Never rename the skill. If Khaled asks for a rename, tell him a rename is out of scope and stop.
+6. Write `NEW_BODY` with replace content on `PAGE_ID`, or run the FILES procedure if the change touches attached files. Write `NEW_DESC` only if it changed.
+   - Failure: retry once. If it still errors, restore `OLD_BODY` and `OLD_DESC`, report, and stop.
+7. Read the body back and compare to `OLD_BODY`, ignoring blank lines and leading whitespace. Every difference must be a line Khaled asked to change, with no new backslashes or links outside code blocks.
+   - Failure: rewrite once. If it still differs, restore `OLD_BODY`, report, and stop.
 8. Trigger: same as ADD step 7, with `skill-sync.sh trigger <slug> update`.
 9. Verify: run `skill-sync.sh verify <slug> "<one line you changed or added>"`. If the change only removed text, use a line that must still be present.
-   - Pass when `VERIFY=ok`, AFTER\_VERSION is higher than BEFORE\_VERSION, and SKILL\_COUNT equals ROWS\_BEFORE.
-   - If AFTER\_VERSION equals BEFORE\_VERSION, nothing reached GitHub. Report it and stop.
+   - Pass when `VERIFY=ok`, `AFTER_VERSION` is higher than `BEFORE_VERSION`, and `SKILL_COUNT` equals `ROWS_BEFORE`.
+   - If `AFTER_VERSION` equals `BEFORE_VERSION`, nothing reached GitHub. Report it and stop.
 10. Report in the ADD step 9 shape, starting with "Updated `<slug>`", plus a two line summary of what changed.
 11. Refresh line, same as ADD step 10.
 

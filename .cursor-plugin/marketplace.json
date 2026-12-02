@@ -11,7 +11,7 @@
       "name": "personal-skills",
       "source": "./plugins/personal-skills",
       "description": "Skills merged from 24 Notion row(s).",
-      "version": "1.0.1"
+      "version": "1.0.2"
     }
   ]
 }

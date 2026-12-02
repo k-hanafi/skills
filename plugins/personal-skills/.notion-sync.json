@@ -5,14 +5,14 @@
   "singlePluginMerge": {
     "sourcePlugins": 4,
     "skillRows": 24,
-    "contentFingerprint": "70042b64c3fdd30d3c4cbf6c3cec2287225fa421a5df1a145ef6b36bef27b678"
+    "contentFingerprint": "2dacf4cda627c1d26f80e72192dd760971d658466c278395b35aa16b7cf5e1c6"
   },
   "notion": {
     "env": "prod",
     "skillsDataSourceId": "f6faf715-4fdd-4bc7-91ee-ab6df235e56e",
     "pluginId": "merged:f6faf715-4fdd-4bc7-91ee-ab6df235e56e",
     "url": "https://www.notion.so/p/merged:f6faf7154fdd4bc791eeab6df235e56e",
-    "versionId": "fe4e1a198060f256e8985b9cf626d220532eed3425254c455f1f1a0cb4441ea5"
+    "versionId": "aa8028689a54c60c44234ce2b047c0a0a2285705a44db95c6ce7a15dd7924482"
   },
   "plugin": {
     "slug": "personal-skills",
