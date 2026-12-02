@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "personal-skills",
-  "description": "Skills synced from Notion.",
-  "version": "1.0.0",
+  "version": "1.0.1",
+  "description": "Skills merged from 24 Notion row(s).",
   "author": {
     "name": "personal-skills"
   }

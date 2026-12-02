@@ -8,24 +8,10 @@
   },
   "plugins": [
     {
-      "name": "factory-playbook-design-draft",
-      "source": "./plugins/factory-playbook-design-draft",
-      "description": "Design for factory-mode and the Spec, Build, Verify, and Ship skills. Includes PR conventions, evidence standards, and proposed merge and cleanup behavior."
-    },
-    {
-      "name": "notion-skills-updater",
-      "source": "./plugins/notion-skills-updater",
-      "description": "Edit or create skills by updating their source in Notion (write-back via the Notion MCP)."
-    },
-    {
-      "name": "personal",
-      "source": "./plugins/personal",
-      "description": "Skills synced from Notion."
-    },
-    {
       "name": "personal-skills",
       "source": "./plugins/personal-skills",
-      "description": "Skills synced from Notion."
+      "description": "Skills merged from 24 Notion row(s).",
+      "version": "1.0.1"
     }
   ]
 }
