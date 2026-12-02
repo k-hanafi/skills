@@ -3,16 +3,16 @@
   "syncedBy": "notion-skills-github-sync",
   "layoutVersion": 1,
   "singlePluginMerge": {
-    "sourcePlugins": 4,
-    "skillRows": 24,
-    "contentFingerprint": "2dacf4cda627c1d26f80e72192dd760971d658466c278395b35aa16b7cf5e1c6"
+    "sourcePlugins": 9,
+    "skillRows": 29,
+    "contentFingerprint": "888dc45f2a4a51e83c0e8a06c865b648464d845abd99e4a194862d5c817966af"
   },
   "notion": {
     "env": "prod",
     "skillsDataSourceId": "f6faf715-4fdd-4bc7-91ee-ab6df235e56e",
     "pluginId": "merged:f6faf715-4fdd-4bc7-91ee-ab6df235e56e",
     "url": "https://www.notion.so/p/merged:f6faf7154fdd4bc791eeab6df235e56e",
-    "versionId": "aa8028689a54c60c44234ce2b047c0a0a2285705a44db95c6ce7a15dd7924482"
+    "versionId": "f34574267b2287ee903d939b52e130a35f101820cf362b3960f2d37550f65a70"
   },
   "plugin": {
     "slug": "personal-skills",
