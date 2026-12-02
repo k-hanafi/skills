@@ -1,5 +1,0 @@
-{
-	"$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-	"name": "sharpen",
-	"description": "Make a task deeper, not bigger, then rewrite the prompt. Use for /sharpen."
-}
