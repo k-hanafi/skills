@@ -77,18 +77,18 @@ Implement the planned commits. Read the complete diff and remove incidental chur
 
 ## Ship
 
-**Proposed behavior for review.** Ship owns the PR from verified to merge-ready. After a confirmed merge, it cleans up task-owned branches and worktrees. Merge authority is a separate choice below.
+**Ship authority.** “Babysit” takes the PR to merge-ready. An explicit “ship it” authorizes Factory to merge and release the change to production once required checks pass, Verify meets the approved criteria, and Blast Radius supports releasing the change.
 
 Cursor’s babysit playbook has three modes: a single status check, review threads only, and driving a PR to merge-ready. It checks conflicts, review threads, then CI. It reports a conflict and stops before rebasing or force-pushing. It also separates babysitting from permission to merge. Factory would extend that behavior to repair routine conflicts. [Cursor babysit playbook](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/babysit.md)
 
 1. **Watch the current head.** Follow the PR’s mergeability, unresolved review threads, and required checks using the host’s PR watcher. Refresh the head after every push so stale checks cannot clear the current change.
 2. **Repair conflicts the spec resolves.** Suggested default: use the repo’s approved branch-update method. Regenerate a conflicted lockfile with the package manager when both dependency changes should survive. If both sides changed behavior and the approved spec cannot settle which to keep, bring Khaled the choice and its consequences. Preserve other contributors’ work.
 3. **Resolve review and CI.** Check each finding against the diff. Fix a confirmed issue on the PR branch, push, then reply with the fix. Explain a dismissed finding with evidence. Retry a suspected transient check once, then investigate persistent failure. Send behavior-changing fixes and conflict resolutions back through Verify. Refresh the PR evidence.
-4. **Hand off or merge.** Proposed default: report the verified head, required checks, outstanding approvals, and PR link once merge-ready. Merge only when Khaled has authorized it for this run and repository rules permit it. If waiting for a human, make the pending decision visible.
-5. **Clean up after confirmed merge.** Confirm the host reports the PR merged into its intended target. Check branch ownership and tip, the worktree’s status, and whether another session or dependent PR uses it. Remove the task-owned local worktree and branch when safe. Delete the task’s remote branch if policy permits and the host has not already done so. Preserve dirty worktrees, post-merge commits, shared branches, and dependent branches. Report what remains and why. Cloud-hosted workspace disposal stays with the provider.
+4. **Release and confirm.** For “ship it,” check the latest PR head against all three release conditions and honor required repository approvals. If a condition is unmet, report what blocks release. Merge through the repository’s normal path. If merging starts deployment, follow that rollout. Otherwise run the normal production release. Confirm which revision reached production and report the deployment result. If deployment fails, report the failed rollout and its status.
+5. **Clean up after confirmed merge.** Confirm the host reports the PR merged into its intended target. Check branch ownership and tip, the worktree’s status, and whether another session or dependent PR uses it. Remove the task-owned local worktree and branch when safe. Factory deletes the merged task’s remote branch by default when it is safe to remove. If the host already removed it, cleanup is complete. Report any branch protection or dependency that prevents removal. Preserve dirty worktrees, post-merge commits, shared branches, and dependent branches. Report what remains and why. Cloud-hosted workspace disposal stays with the provider.
 
-**Decisions for Khaled**
+**Open decision for Khaled: updating a PR when the target branch changes**
 
-- Should an explicit “ship it” include merging after checks and approvals, or should Factory wait for a separate merge instruction?
-- Which branch-update methods can Ship use on a task-owned branch? Suggested starting point: permit routine conflict repair under repo policy and ask before rewriting published history.
-- Should remote branch cleanup follow each repo’s setting or become a Factory default? Local cleanup can already follow task ownership and confirmed merge.
+Suppose someone merges a change into `main` while your PR is open. Factory can bring `main` into the PR branch with a merge commit, keeping the commits you already pushed. Another method, called rebase, replays the PR’s commits on the new `main`. That changes their IDs and usually requires replacing the branch history on the remote.
+
+Suggested default for review: use the repository’s normal update method for routine conflicts. Ask Khaled before rewriting pushed history or choosing between two conflicting behaviors when the spec leaves the answer open.
