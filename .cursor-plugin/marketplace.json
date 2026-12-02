@@ -8,19 +8,9 @@
   },
   "plugins": [
     {
-      "name": "document-review",
-      "source": "./plugins/document-review",
-      "description": "Reviews documents for clarity, completeness, and consistency. Suggests improvements and flags potential issues."
-    },
-    {
       "name": "factory-playbook-design-draft",
       "source": "./plugins/factory-playbook-design-draft",
       "description": "Design for factory-mode and the Spec, Build, Verify, and Ship skills. Includes PR conventions, evidence standards, and proposed merge and cleanup behavior."
-    },
-    {
-      "name": "meeting-notes",
-      "source": "./plugins/meeting-notes",
-      "description": "Helps structure and summarize meeting notes, capturing key decisions, action items, and follow-ups."
     },
     {
       "name": "notion-skills-updater",
@@ -33,18 +23,8 @@
       "description": "Skills synced from Notion."
     },
     {
-      "name": "personal-2",
-      "source": "./plugins/personal-2",
-      "description": "Skills synced from Notion."
-    },
-    {
       "name": "personal-skills",
       "source": "./plugins/personal-skills",
-      "description": "Skills synced from Notion."
-    },
-    {
-      "name": "personal-skills-2",
-      "source": "./plugins/personal-skills-2",
       "description": "Skills synced from Notion."
     }
   ]

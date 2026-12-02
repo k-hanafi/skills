@@ -5,9 +5,9 @@
   "notion": {
     "env": "prod",
     "skillsDataSourceId": "f6faf715-4fdd-4bc7-91ee-ab6df235e56e",
-    "pluginId": "511f2f5f-05a7-4548-a294-36e4b4b3a13d",
-    "url": "https://www.notion.so/p/511f2f5f05a74548a29436e4b4b3a13d",
-    "versionId": "2d8b2f52ca6b76da35affe5a2e34f438a370452e5dc3405f94351101260901be"
+    "pluginId": "a7d7e46d-389d-4f40-a3a2-a4611b4cb2c5",
+    "url": "https://www.notion.so/p/a7d7e46d389d4f40a3a2a4611b4cb2c5",
+    "versionId": "86f6d5f75e57863022cd7ef2e8da85277caf3f9e375a8d2b1fe87787677ecfa8"
   },
   "plugin": {
     "slug": "personal",

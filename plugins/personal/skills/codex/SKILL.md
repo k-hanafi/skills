@@ -3,7 +3,7 @@ name: |-
   codex
 description: |-
   Starts the Codex CLI with model astra at high reasoning effort. Use when the user says /codex, Codex, codex cli, astra, or asks to spin up Codex.
-notion_page_id: 42389182-6e3e-81c5-bccb-f0c5e60afd35
+notion_page_id: 42389182-6e3e-8178-8117-c9ea75647ae0
 ---
 
 Start Codex with model `astra` and reasoning effort `high`. Do not use another model or another effort unless the user says so in this message.
