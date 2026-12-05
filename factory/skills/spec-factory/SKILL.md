@@ -1,15 +1,15 @@
 ---
 name: spec-factory
-description: "Turn a feature, bug, refactor, performance change, hillclimb, or agent loop into a Notion spec for Khaled's approval. Use when he says spec-factory or wants to define the work before building."
+description: "Turn a feature, bug, refactor, performance change, hillclimb, or agent loop into a Notion spec for the user's approval. Use when the user says spec-factory or wants to define the work before building."
 ---
-Produce a Notion spec that Khaled can review and a builder can execute.
+Produce a Notion spec that the user can review and a builder can execute.
 
 Read and write specs where the repository's `AGENTS.md` says specs live. If it does not say, ask before you read or write one.
 
 ## Interview
 
-1. Inspect the current behavior, relevant source, and repository rules. Resolve facts from the evidence before asking Khaled.
-2. Use the `grilling` skill if available. Otherwise ask a short round of decisions whose prerequisites are settled. Give a recommended answer and its tradeoff. Wait for the answers, update the design, then ask the next dependent questions. Resolve scope, assumptions, architecture, and meaningful alternatives with Khaled.
+1. Inspect the current behavior, relevant source, and repository rules. Resolve facts from the evidence before asking the user.
+2. Use the `grilling` skill if available. Otherwise ask a short round of decisions whose prerequisites are settled. Give a recommended answer and its tradeoff. Wait for the answers, update the design, then ask the next dependent questions. Resolve scope, assumptions, architecture, and meaningful alternatives with the user.
 3. Reuse the task's existing Notion spec or create a page in the requested Notion destination. Give the participating harnesses a stable URL they can read through Notion MCP. If you cannot save the page, return the draft and name the Notion access blocker.
 
 ## Write the spec
@@ -19,4 +19,4 @@ Read and write specs where the repository's `AGENTS.md` says specs live. If it d
 - **Definition of done.** For each agreed outcome name the starting state, action, observed result, pass condition, and evidence to capture. For a bug include the repro. For a refactor include preserved behavior. For a performance or hillclimb task include workload, baseline, target, and any agreed limits on regressions. For an agent loop include its stop condition and how to observe it.
 - **Git plan.** Name the repository, base branch or pin, task branch, and PR target. Break the work into reviewable commits in one PR. Give each commit a concrete change and check. Show dependencies between commits or parallel tasks.
 
-Return the Notion link and any open decision in chat. Stop at the approval point. When Khaled approves, capture the approval against the reviewed revision or a dated snapshot. If Khaled explicitly waives the written spec, pass the waiver, agreed scope, and verification criteria back to the caller.
+Return the Notion link and any open decision in chat. Stop at the approval point. When the user approves, capture the approval against the reviewed revision or a dated snapshot. If the user explicitly waives the written spec, pass the waiver, agreed scope, and verification criteria back to the caller.
