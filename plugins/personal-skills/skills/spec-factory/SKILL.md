@@ -8,6 +8,8 @@ notion_page_id: 42a89182-6e3e-8153-bcf4-e054b474b307
 
 Produce a Notion spec that Khaled can review and a builder can execute.
 
+Before any Notion read or write, follow `notion-routing`.
+
 ## Interview
 
 1. Inspect the current behavior, relevant source, and repository rules. Resolve facts from the evidence before asking Khaled.
