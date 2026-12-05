@@ -5,7 +5,7 @@ from pathlib import Path
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-PLUGINS = ROOT / "plugins"
+SKILLS = ROOT / "skills"
 
 SHIP_RULE = (
     'an explicit "ship it" authorizes factory to merge and release the change to production '
@@ -35,9 +35,9 @@ def frontmatter(text: str) -> str:
 
 def factory_skills() -> list[Path]:
     found: list[Path] = []
-    if not PLUGINS.exists():
+    if not SKILLS.exists():
         return found
-    for path in PLUGINS.rglob("SKILL.md"):
+    for path in SKILLS.rglob("SKILL.md"):
         if "factory-playbook-design-draft" in frontmatter(path.read_text()):
             found.append(path)
     return found
@@ -51,7 +51,7 @@ def main() -> int:
     failed = False
     for path in files:
         text = normalize(path.read_text())
-        relative = path.relative_to(ROOT)
+        relative = path.relative_to(ROOT.parents[1])
         if SHIP_RULE not in text:
             print(f"{relative} is missing the production release rule for ship it.", file=sys.stderr)
             failed = True
