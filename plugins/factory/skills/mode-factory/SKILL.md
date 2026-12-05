@@ -1,11 +1,7 @@
 ---
-name: |-
-  mode-factory
-description: |-
-  Run Khaled's Factory workflow across Spec, Build, Verify, and Ship. Use when he says mode-factory, Factory mode, or asks to take a change through Factory.
-notion_page_id: 42a89182-6e3e-81ed-bd94-d58048031024
+name: mode-factory
+description: "Run Khaled's Factory workflow across Spec, Build, Verify, and Ship. Use when he says mode-factory, Factory mode, or asks to take a change through Factory."
 ---
-
 Route the task through the Factory phases that apply. Read the <mention url="https://app.notion.com/p/429891826e3e81a08fc3d745aa972e4e" /> for design context. Use the phase skills for execution.
 
 ## Choose the next phase

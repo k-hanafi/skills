@@ -1,11 +1,7 @@
 ---
-name: |-
-  theory-of-mind
-description: |-
-  Build every output for the person or model that will consume it next. Assume the consumer has only the context that ships with the output.
-notion_page_id: 7ff89182-6e3e-829f-8483-0137ed2b4b28
+name: theory-of-mind
+description: "Build every output for the person or model that will consume it next. Assume the consumer has only the context that ships with the output."
 ---
-
 # Theory of mind
 
 Make every output self-contained for the next consumer. Model what they know, what they do not know, and how they will interpret what you built.

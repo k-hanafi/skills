@@ -1,11 +1,7 @@
 ---
-name: |-
-  notion-routing
-description: |-
-  Pick the Notion tool by the workspace that owns the page: the Notion MCP for Khaled's Personal Workspace (Life OS, Skills, Factory skills) and Composio account Campaign17 for the startup workspace. Use before any Notion read or write, including every Factory phase, spec, and skill change.
-notion_page_id: 42d89182-6e3e-8148-918c-f8b2fa8113c8
+name: notion-routing
+description: "Pick the Notion tool by the workspace that owns the page: the Notion MCP for Khaled's Personal Workspace (Life OS, Skills, Factory skills) and Composio account Campaign17 for the startup workspace. Use before any Notion read or write, including every Factory phase, spec, and skill change."
 ---
-
 Pick the Notion route by the workspace that owns the page. Follow this before any Notion read or write.
 
 ## Personal Workspace

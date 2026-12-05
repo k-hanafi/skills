@@ -1,11 +1,7 @@
 ---
-name: |-
-  learning-framework
-description: |-
-  Teach any concept using Why / Motivation → What → Example → Analysis (pros, cons, caveats). Keep examples in the Example section. Adapt depth and divide broad topics into cohesive lessons.
-notion_page_id: 40f89182-6e3e-815c-b7ab-ce8a88fb76ac
+name: learning-framework
+description: "Teach any concept using Why / Motivation → What → Example → Analysis (pros, cons, caveats). Keep examples in the Example section. Adapt depth and divide broad topics into cohesive lessons."
 ---
-
 Use this skill when the user asks to learn or understand a concept, theory, method, process, or framework in any subject. Follow the four-part structure below. For a narrow follow-up, answer the specific gap directly rather than repeating the entire lesson.
 
 ## Choose the scope
@@ -61,4 +57,4 @@ Check that Why establishes motivation, What defines and explains, Example demons
 
 ## Use with another AI
 
-Ask: “Use this skill to teach me \[concept\].” If the AI cannot access this Notion page, paste the page's instructions into the conversation.
+Ask: “Use this skill to teach me [concept].” If the AI cannot access this Notion page, paste the page's instructions into the conversation.

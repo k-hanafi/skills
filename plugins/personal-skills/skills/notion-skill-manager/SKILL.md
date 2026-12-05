@@ -1,11 +1,7 @@
 ---
-name: |-
-  notion-skill-manager
-description: |-
-  Use whenever Khaled says add, create, update, change, edit, fix, or improve a skill. His skills live in a Notion database, not in local files or in the GitHub repo. Follow the exact ADD or UPDATE checklist to write the skill to Notion, trigger the GitHub sync by commit, verify it in k-hanafi/skills, and report the commit and run URL.
-notion_page_id: 42a89182-6e3e-815f-90da-d8dc6fb24f32
+name: notion-skill-manager
+description: "Use whenever Khaled says add, create, update, change, edit, fix, or improve a skill. His skills live in a Notion database, not in local files or in the GitHub repo. Follow the exact ADD or UPDATE checklist to write the skill to Notion, trigger the GitHub sync by commit, verify it in k-hanafi/skills, and report the commit and run URL."
 ---
-
 # notion-skill-manager
 
 Notion is the only source of truth for Khaled's skills. Never edit installed skill files, the `k-hanafi/skills` repo, or the `plugins/` folder by hand. A sync copies Notion to GitHub, and GitHub ships to Cursor and Codex.

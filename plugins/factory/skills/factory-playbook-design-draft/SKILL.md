@@ -1,11 +1,7 @@
 ---
-name: |-
-  factory-playbook-design-draft
-description: |-
-  Design for factory-mode and the Spec, Build, Verify, and Ship skills. Includes PR conventions, evidence standards, and proposed merge and cleanup behavior.
-notion_page_id: 42989182-6e3e-81a0-8fc3-d745aa972e4e
+name: factory-playbook-design-draft
+description: "Design for factory-mode and the Spec, Build, Verify, and Ship skills. Includes PR conventions, evidence standards, and proposed merge and cleanup behavior."
 ---
-
 **Design draft for Khaled’s review.** Invoke `factory-mode` when a change deserves a deliberate spec and evidence that the result works. Spec, Build, Verify, and Ship also work on their own. Cursor Projects is the usual starting point. The same approved spec, branch, PR, and evidence can move between Cursor, Codex, and Claude Code.
 
 ## Factory mode

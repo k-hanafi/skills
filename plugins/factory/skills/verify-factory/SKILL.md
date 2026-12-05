@@ -1,11 +1,7 @@
 ---
-name: |-
-  verify-factory
-description: |-
-  Prove that the current change meets the agreed Factory acceptance criteria through real end-to-end runs and PR evidence. Use for verify-factory or the Verify phase of Factory.
-notion_page_id: 42a89182-6e3e-8145-93d2-cac203e24a56
+name: verify-factory
+description: "Prove that the current change meets the agreed Factory acceptance criteria through real end-to-end runs and PR evidence. Use for verify-factory or the Verify phase of Factory."
 ---
-
 Verify the real behavior against the agreed criteria and tie each result to the head you tested.
 
 Before any Notion read or write, follow `notion-routing`.

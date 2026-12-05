@@ -1,11 +1,7 @@
 ---
-name: |-
-  spec-factory
-description: |-
-  Turn a feature, bug, refactor, performance change, hillclimb, or agent loop into a Notion spec for Khaled's approval. Use when he says spec-factory or wants to define the work before building.
-notion_page_id: 42a89182-6e3e-8153-bcf4-e054b474b307
+name: spec-factory
+description: "Turn a feature, bug, refactor, performance change, hillclimb, or agent loop into a Notion spec for Khaled's approval. Use when he says spec-factory or wants to define the work before building."
 ---
-
 Produce a Notion spec that Khaled can review and a builder can execute.
 
 Before any Notion read or write, follow `notion-routing`.

@@ -1,11 +1,7 @@
 ---
-name: |-
-  ship-factory
-description: |-
-  Babysit a Factory PR to merge-ready or release it to production when Khaled explicitly says ship it. Use for ship-factory, PR babysitting, and authorized Factory releases.
-notion_page_id: 42a89182-6e3e-814b-ac83-c4384e9366c0
+name: ship-factory
+description: "Babysit a Factory PR to merge-ready or release it to production when Khaled explicitly says ship it. Use for ship-factory, PR babysitting, and authorized Factory releases."
 ---
-
 Drive the requested PR to merge-ready. An explicit “ship it” authorizes merging and releasing to production when required checks, Verify, and Blast Radius support release and the repo's approvals are satisfied.
 
 Before any Notion read or write, follow `notion-routing`.

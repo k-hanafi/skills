@@ -1,11 +1,7 @@
 ---
-name: |-
-  build-factory
-description: |-
-  Implement an approved Factory spec or explicitly waived task on an isolated checkout and open one PR. Use for build-factory or the Build phase of Factory.
-notion_page_id: 42a89182-6e3e-8179-b547-e75075dfb95e
+name: build-factory
+description: "Implement an approved Factory spec or explicitly waived task on an isolated checkout and open one PR. Use for build-factory or the Build phase of Factory."
 ---
-
 Implement the approved scope and leave one PR ready for Verify.
 
 Before any Notion read or write, follow `notion-routing`.

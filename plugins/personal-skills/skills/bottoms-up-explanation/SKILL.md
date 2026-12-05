@@ -1,11 +1,7 @@
 ---
-name: |-
-  bottoms-up-explanation
-description: |-
-  Use when Khaled asks for a bottoms-up explanation, says he wants to get it on one read, or names this skill. Explain from the smallest real piece up to the whole, in plain English. Skip code edits, status updates, and one-fact lookups.
-notion_page_id: 42289182-6e3e-819d-bf37-df2601065214
+name: bottoms-up-explanation
+description: "Use when Khaled asks for a bottoms-up explanation, says he wants to get it on one read, or names this skill. Explain from the smallest real piece up to the whole, in plain English. Skip code edits, status updates, and one-fact lookups."
 ---
-
 # Bottoms-up explanation
 
 Use this when Khaled asks for a bottoms-up explanation, says he wants to get it on one read, or names this skill. Skip this skill for a code edit, a status update, or a lookup of one fact.
