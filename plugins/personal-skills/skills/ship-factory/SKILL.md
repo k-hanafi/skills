@@ -8,6 +8,8 @@ notion_page_id: 42a89182-6e3e-814b-ac83-c4384e9366c0
 
 Drive the requested PR to merge-ready. An explicit “ship it” authorizes merging and releasing to production when required checks, Verify, and Blast Radius support release and the repo's approvals are satisfied.
 
+Before any Notion read or write, follow `notion-routing`.
+
 ## Get the PR ready
 
 1. Resolve the exact PR, its current head, and the intended target. Follow mergeability, review threads, and required checks with the host's PR watcher. Refresh the head after each push and use checks for that head. Resume from the PR and its evidence if a previous session already started.
