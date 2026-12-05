@@ -1,11 +1,7 @@
 ---
-name: |-
-  sharpen
-description: |-
-  Make a task deeper, not bigger, then rewrite the prompt. Use for /sharpen.
-notion_page_id: 42789182-6e3e-81ae-a8ac-f93c5e0c7d91
+name: sharpen
+description: "Make a task deeper, not bigger, then rewrite the prompt. Use for /sharpen."
 ---
-
 I want a deeper version of this task, not a bigger one. Before rewriting it, do four things:
 
 1. Say what a top professional in this field would do here that I'm not asking for.

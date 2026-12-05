@@ -1,17 +1,23 @@
 {
   "name": "skills",
   "owner": {
-    "name": "Skills Team"
+    "name": "Khaled Hanafi"
   },
   "metadata": {
-    "description": "Skills synced from Notion."
+    "description": "Khaled's skills."
   },
   "plugins": [
     {
       "name": "personal-skills",
       "source": "./plugins/personal-skills",
-      "description": "Skills merged from 31 Notion row(s).",
-      "version": "1.0.9"
+      "description": "Khaled's personal skills.",
+      "version": "2.0.0"
+    },
+    {
+      "name": "factory",
+      "source": "./plugins/factory",
+      "description": "Factory: take a change through Spec, Build, Verify, and Ship.",
+      "version": "1.0.0"
     }
   ]
 }
