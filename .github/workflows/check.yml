@@ -23,5 +23,8 @@ jobs:
             python3 scripts/check.py
           fi
 
-      - name: Check Factory ship rules
-        run: python3 plugins/factory/scripts/check_factory_rules.py
+      - name: Run Factory evals
+        run: |
+          for check in factory/evals/check_*.py; do
+            python3 "$check"
+          done

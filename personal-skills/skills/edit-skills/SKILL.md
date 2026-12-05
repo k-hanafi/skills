@@ -7,8 +7,8 @@ The `k-hanafi/skills` repo is the only source of Khaled's skills. Every change g
 
 ## Where a skill goes
 
-- Factory skills go in `plugins/factory/skills/<slug>/`. A skill is a Factory skill if it is part of Spec, Build, Verify, or Ship, or if it describes how Factory works.
-- Every other skill goes in `plugins/personal-skills/skills/<slug>/`.
+- Factory skills go in `factory/skills/<slug>/`. A skill is a Factory skill if it is part of Spec, Build, Verify, or Ship, or if it describes how Factory works. A Factory skill must not depend on a personal skill. `factory/evals/check_independence.py` fails if one does.
+- Every other skill goes in `personal-skills/skills/<slug>/`.
 - A skill is a folder with a `SKILL.md`. Extra files go in real subfolders, such as `references/` or `scripts/`. Link them from `SKILL.md` with paths relative to the skill folder.
 
 ## How to write a skill
@@ -32,7 +32,7 @@ description: "<what the skill does>. Use when <the words Khaled would say>."
 2. Create a branch: `git switch -c skill/<slug>`.
 3. Make the change. To rename a skill, rename its folder and its `name` together. To delete a skill, delete its folder.
 4. Raise the version of each plugin you changed: `scripts/bump.py <plugin>`. Use `minor` as the second argument when you add, rename, or delete a skill.
-5. Run `scripts/check.py --base origin/main`. Fix every error it prints and run it again.
+5. Run `scripts/check.py --base origin/main`. If you changed Factory, also run each `factory/evals/check_*.py`. Fix every error and run them again.
 6. Commit, push, and open a pull request with `gh pr create`. Follow `technical-writing` for the title and body.
 7. Wait for the **Check skills** workflow to pass. If Khaled asked to review the change first, stop here and send him the pull request link.
 8. Merge the pull request with `gh pr merge --squash --delete-branch`.

@@ -4,7 +4,7 @@ description: "Turn a feature, bug, refactor, performance change, hillclimb, or a
 ---
 Produce a Notion spec that Khaled can review and a builder can execute.
 
-Before any Notion read or write, follow `notion-routing`.
+Read and write specs where the repository's `AGENTS.md` says specs live. If it does not say, ask before you read or write one.
 
 ## Interview
 
