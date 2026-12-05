@@ -8,8 +8,8 @@
     {
       "name": "personal-skills",
       "source": "./plugins/personal-skills",
-      "description": "Skills merged from 30 Notion row(s).",
-      "version": "1.0.4"
+      "description": "Skills merged from 31 Notion row(s).",
+      "version": "1.0.5"
     }
   ]
 }
