@@ -8,6 +8,8 @@ notion_page_id: 42a89182-6e3e-8145-93d2-cac203e24a56
 
 Verify the real behavior against the agreed criteria and tie each result to the head you tested.
 
+Before any Notion read or write, follow `notion-routing`.
+
 1. Read the spec or waived scope and the PR. Confirm the exact commit, working environment, and expected outcomes. Find repo verification skills and feature maps before choosing how to drive the change. Use the relevant repo checks alongside the behavior run.
 2. Exercise the normal entry point. Use the repository's verification skill when it covers the path. Otherwise drive the path directly. [Create verification skill](https://github.com/cursor/plugins/blob/main/pstack/skills/create-verification-skill/SKILL.md) creates repo-specific drivers. The existing repository cron can run [Maintain verification skill](https://github.com/cursor/plugins/blob/main/pstack/skills/maintain-verification-skill/SKILL.md).
 3. Collect the smallest real evidence that shows the result:
