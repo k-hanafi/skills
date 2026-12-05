@@ -1,0 +1,27 @@
+name: Check skills
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Check skills and plugin versions
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            python3 scripts/check.py --base "origin/${{ github.base_ref }}"
+          else
+            python3 scripts/check.py
+          fi
+
+      - name: Check Factory ship rules
+        run: python3 plugins/factory/scripts/check_factory_rules.py

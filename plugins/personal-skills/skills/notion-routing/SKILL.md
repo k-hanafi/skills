@@ -1,12 +1,12 @@
 ---
 name: notion-routing
-description: "Pick the Notion tool by the workspace that owns the page: the Notion MCP for Khaled's Personal Workspace (Life OS, Skills, Factory skills) and Composio account Campaign17 for the startup workspace. Use before any Notion read or write, including every Factory phase, spec, and skill change."
+description: "Pick the Notion tool by the workspace that owns the page: the Notion MCP for Khaled's Personal Workspace (Life OS and personal specs) and Composio account Campaign17 for the startup workspace. Use before any Notion read or write, including every Factory phase and spec."
 ---
 Pick the Notion route by the workspace that owns the page. Follow this before any Notion read or write.
 
 ## Personal Workspace
 
-- This workspace holds Khaled's Life OS, the Skills database, the Factory skills, and personal specs.
+- This workspace holds Khaled's Life OS and personal specs.
 - Use the Notion MCP server for this workspace. Its name depends on the host: the `Notion` connector in Claude, `Personal Workspace` in Cursor, and `personal-workspace` in Codex.
 - If no Notion MCP server is available, use Composio with the account alias `Personal Workspace` (account `notion_ortiga-briggs`).
 

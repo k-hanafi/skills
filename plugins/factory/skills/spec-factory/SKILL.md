@@ -10,7 +10,7 @@ Before any Notion read or write, follow `notion-routing`.
 
 1. Inspect the current behavior, relevant source, and repository rules. Resolve facts from the evidence before asking Khaled.
 2. Use the `grilling` skill if available. Otherwise ask a short round of decisions whose prerequisites are settled. Give a recommended answer and its tradeoff. Wait for the answers, update the design, then ask the next dependent questions. Resolve scope, assumptions, architecture, and meaningful alternatives with Khaled.
-3. Reuse the task's existing Notion spec or create a page in the requested Notion destination. Keep work specs outside the Skills database. Give the participating harnesses a stable URL they can read through Notion MCP. If you cannot save the page, return the draft and name the Notion access blocker.
+3. Reuse the task's existing Notion spec or create a page in the requested Notion destination. Give the participating harnesses a stable URL they can read through Notion MCP. If you cannot save the page, return the draft and name the Notion access blocker.
 
 ## Write the spec
 

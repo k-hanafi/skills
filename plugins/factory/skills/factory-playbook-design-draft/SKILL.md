@@ -14,7 +14,7 @@ description: "Design for factory-mode and the Spec, Build, Verify, and Ship skil
 
 **Who runs the work.** In a Cursor Project, the coordinator assigns jobs to cloud workers. Within another harness, use its available delegation tools or perform the phase in the current session. Crossing into another harness requires a launch tool or a human handoff. The skills carry the procedure in either case.
 
-**Where the skills live.** The Notion Skills database is the authoring home. GitHub and the harnesses receive the skills through Khaled’s sync. Each phase should be discoverable individually. Work specs are separate Notion documents that all participating sessions can read through MCP. This page describes the skills to build.
+**Where the skills live.** The `k-hanafi/skills` repo is the authoring home. Factory is its own plugin in `plugins/factory`, and each harness installs it from that repo's marketplace. Each phase should be discoverable individually. Work specs are separate Notion documents that all participating sessions can read through MCP. This page describes the skills to build.
 
 ## Spec
 
