@@ -4,7 +4,7 @@ description: "Babysit a Factory PR to merge-ready or release it to production wh
 ---
 Drive the requested PR to merge-ready. An explicit “ship it” authorizes merging and releasing to production when required checks, Verify, and Blast Radius support release and the repo's approvals are satisfied.
 
-Before any Notion read or write, follow `notion-routing`.
+Read and write specs where the repository's `AGENTS.md` says specs live. If it does not say, ask before you read or write one.
 
 ## Get the PR ready
 

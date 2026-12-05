@@ -51,7 +51,7 @@ def main() -> int:
     failed = False
     for path in files:
         text = normalize(path.read_text())
-        relative = path.relative_to(ROOT.parents[1])
+        relative = path.relative_to(ROOT)
         if SHIP_RULE not in text:
             print(f"{relative} is missing the production release rule for ship it.", file=sys.stderr)
             failed = True

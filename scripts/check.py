@@ -14,7 +14,6 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PLUGINS = ROOT / "plugins"
 SLUG = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 LINK = re.compile(r"\]\(([^)\s#]+)")
 CODE_PATH = re.compile(r"`((?:references|playbooks|scripts|assets|templates)/[^`\s<>]+)`")
@@ -84,31 +83,45 @@ def check_skill(skill_md: Path, seen: dict[str, Path]) -> None:
 			fail(extra.relative_to(ROOT), "use a real folder instead of a__b in the file name")
 
 
+def plugin_dirs() -> list[Path]:
+	return sorted(p for p in ROOT.iterdir() if (p / "plugin.json").is_file())
+
+
+def source_path(entry: dict) -> str:
+	source = entry["source"]
+	return (source["path"] if isinstance(source, dict) else source).removeprefix("./")
+
+
 def plugin_versions() -> dict[str, dict[str, str]]:
 	found: dict[str, dict[str, str]] = {}
-	for plugin in sorted(p for p in PLUGINS.iterdir() if p.is_dir()):
+	for plugin in plugin_dirs():
 		for manifest in ["plugin.json", ".claude-plugin/plugin.json"]:
-			data = json.loads((plugin / manifest).read_text())
-			found.setdefault(plugin.name, {})[f"plugins/{plugin.name}/{manifest}"] = data["version"]
+			path = plugin / manifest
+			if not path.is_file():
+				continue
+			data = json.loads(path.read_text())
+			found.setdefault(plugin.name, {})[f"{plugin.name}/{manifest}"] = data["version"]
 	for marketplace in MARKETPLACES:
 		for entry in json.loads((ROOT / marketplace).read_text())["plugins"]:
 			found.setdefault(entry["name"], {})[marketplace] = entry["version"]
+			if source_path(entry) != entry["name"]:
+				fail(marketplace, f"plugin {entry['name']!r} must point at ./{entry['name']}")
 	return found
 
 
 def check_versions() -> dict[str, str]:
 	current = {}
 	for plugin, places in plugin_versions().items():
-		if not (PLUGINS / plugin).is_dir():
-			fail(plugin, "is listed in a marketplace but plugins/" + plugin + " does not exist")
+		if not (ROOT / plugin / "plugin.json").is_file():
+			fail(plugin, f"is listed in a marketplace but {plugin}/plugin.json does not exist")
 			continue
-		missing = {"plugins/" + plugin + "/plugin.json", "plugins/" + plugin + "/.claude-plugin/plugin.json", *MARKETPLACES} - set(places)
+		missing = {f"{plugin}/plugin.json", f"{plugin}/.claude-plugin/plugin.json", *MARKETPLACES} - set(places)
 		for place in sorted(missing):
 			fail(place, f"has no entry for plugin {plugin!r}")
 		if len(set(places.values())) > 1:
 			listed = ", ".join(f"{place}={version}" for place, version in sorted(places.items()))
 			fail(plugin, f"versions differ: {listed}. Run scripts/bump.py to set them together")
-		current[plugin] = places.get(f"plugins/{plugin}/plugin.json", "0.0.0")
+		current[plugin] = places.get(f"{plugin}/plugin.json", "0.0.0")
 	return current
 
 
@@ -117,20 +130,27 @@ def parse(version: str) -> tuple[int, ...]:
 
 
 def check_bumps(base: str, current: dict[str, str]) -> None:
-	changed = subprocess.run(
-		["git", "diff", "--name-only", f"{base}...HEAD", "--", "plugins"],
+	shown = subprocess.run(
+		["git", "show", f"{base}:.claude-plugin/marketplace.json"],
+		cwd=ROOT, capture_output=True, text=True,
+	)
+	if shown.returncode != 0:
+		return
+	before_versions = {entry["name"]: entry["version"] for entry in json.loads(shown.stdout)["plugins"]}
+	fork = subprocess.run(
+		["git", "merge-base", base, "HEAD"],
 		cwd=ROOT, capture_output=True, text=True, check=True,
-	).stdout.split()
-	for plugin in sorted({path.split("/")[1] for path in changed}):
-		if plugin not in current:
+	).stdout.strip()
+	for plugin in sorted(current):
+		edited = subprocess.run(["git", "diff", "--quiet", fork, "--", plugin], cwd=ROOT).returncode != 0
+		added = subprocess.run(
+			["git", "ls-files", "--others", "--exclude-standard", "--", plugin],
+			cwd=ROOT, capture_output=True, text=True, check=True,
+		).stdout.strip() != ""
+		changed = edited or added
+		before = before_versions.get(plugin)
+		if not changed or before is None:
 			continue
-		shown = subprocess.run(
-			["git", "show", f"{base}:plugins/{plugin}/plugin.json"],
-			cwd=ROOT, capture_output=True, text=True,
-		)
-		if shown.returncode != 0:
-			continue
-		before = json.loads(shown.stdout)["version"]
 		if parse(current[plugin]) <= parse(before):
 			fail(plugin, f"changed since {base} but its version is still {current[plugin]}. Run scripts/bump.py {plugin}")
 
@@ -141,8 +161,9 @@ def main() -> int:
 	args = parser.parse_args()
 
 	seen: dict[str, Path] = {}
-	for skill_md in sorted(PLUGINS.glob("*/skills/*/SKILL.md")):
-		check_skill(skill_md, seen)
+	for plugin in plugin_dirs():
+		for skill_md in sorted(plugin.glob("skills/*/SKILL.md")):
+			check_skill(skill_md, seen)
 	current = check_versions()
 	if args.base:
 		check_bumps(args.base, current)

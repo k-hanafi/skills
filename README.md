@@ -1,6 +1,6 @@
 # skills
 
-Khaled's skills for Claude, Cursor, and Codex. This repo is the only place they are written. To change a skill, follow the `edit-skills` skill in `plugins/personal-skills/skills/edit-skills/SKILL.md`.
+Khaled's skills for Claude, Cursor, and Codex. This repo is the only place they are written. To change a skill, follow the `edit-skills` skill in `personal-skills/skills/edit-skills/SKILL.md`.
 
 ## Layout
 
@@ -8,17 +8,16 @@ Khaled's skills for Claude, Cursor, and Codex. This repo is the only place they 
 .claude-plugin/marketplace.json   marketplace that Claude reads
 .cursor-plugin/marketplace.json   marketplace that Cursor reads
 .agents/plugins/marketplace.json  marketplace that Codex reads
-plugins/
-	personal-skills/              personal skills
-	factory/                      Factory: Spec, Build, Verify, and Ship
-		scripts/check_factory_rules.py
+personal-skills/                  personal skills
+factory/                          Factory: Spec, Build, Verify, and Ship
+	evals/                        Factory's own checks and evals
 scripts/
 	check.py                      checks skills and plugin versions
 	bump.py                       raises a plugin's version in all five places
 	codex-cloud-setup.sh          installs the skills in a Codex cloud environment
 ```
 
-Each plugin has `plugin.json`, `.claude-plugin/plugin.json`, and `skills/<slug>/SKILL.md`. Factory keeps its own scripts and evals inside `plugins/factory`. To move Factory to its own repo with its history, run `git subtree split --prefix plugins/factory`.
+Each plugin is a folder at the repo root with `plugin.json`, `.claude-plugin/plugin.json`, and `skills/<slug>/SKILL.md`. Factory doesn't depend on `personal-skills`, and `factory/evals/check_independence.py` keeps it that way. `factory/README.md` explains how to install Factory and how to move it to its own repo.
 
 ## Checks
 
@@ -31,7 +30,7 @@ The **Check skills** workflow runs on every pull request and every push to `main
 - a file name uses `a__b` instead of a folder.
 - a plugin's version differs between its five files.
 - a pull request changes a plugin without raising its version.
-- the Factory skill drops a Ship rule that `check_factory_rules.py` requires.
+- a Factory eval in `factory/evals` fails.
 
 Run the same checks locally with `scripts/check.py --base origin/main`.
 

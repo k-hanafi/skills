@@ -26,9 +26,9 @@ def main() -> int:
 		return 2
 	plugin = sys.argv[1]
 	part = sys.argv[2] if len(sys.argv) == 3 else "patch"
-	folder = ROOT / "plugins" / plugin
-	if not folder.is_dir():
-		print(f"plugins/{plugin} does not exist", file=sys.stderr)
+	folder = ROOT / plugin
+	if not (folder / "plugin.json").is_file():
+		print(f"{plugin}/plugin.json does not exist", file=sys.stderr)
 		return 2
 
 	major, minor, patch = (int(n) for n in json.loads((folder / "plugin.json").read_text())["version"].split("."))

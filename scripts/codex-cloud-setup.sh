@@ -21,7 +21,7 @@ git clone --quiet --depth 1 --branch "$REF" \
 
 mkdir -p "$DEST"
 count=0
-for skill in "$SRC"/plugins/*/skills/*/; do
+for skill in "$SRC"/*/skills/*/; do
 	name="$(basename "$skill")"
 	rm -rf "${DEST:?}/$name"
 	cp -R "$skill" "$DEST/$name"
