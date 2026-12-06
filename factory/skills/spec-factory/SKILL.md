@@ -4,13 +4,13 @@ description: "Turn a feature, bug, refactor, performance change, hillclimb, or a
 ---
 Produce a Notion spec that the user can review and a builder can execute.
 
-By default, save the spec as a private page in the Notion workspace that the Notion MCP connects to. If the user names another place, use it. If the user has a Notion routing rule, such as a skill or an `AGENTS.md` line, follow it to pick the workspace and the tool.
+Every spec lives in Notion. Use the Notion MCP and create a private page.
 
 ## Interview
 
 1. Inspect the current behavior, relevant source, and repository rules. Resolve facts from the evidence before asking the user.
 2. Use the `grilling` skill if available. Otherwise ask a short round of decisions whose prerequisites are settled. Give a recommended answer and its tradeoff. Wait for the answers, update the design, then ask the next dependent questions. Resolve scope, assumptions, architecture, and meaningful alternatives with the user.
-3. Reuse the task's existing Notion spec or create the page where the rule above puts it. Give the participating harnesses a stable URL they can read through Notion MCP. If you cannot save the page, return the draft and name the Notion access blocker.
+3. Reuse the task's existing spec page. Otherwise, use the Notion MCP and create a private page. Give the participating harnesses its URL. If you cannot save the page, return the draft and name the Notion access blocker.
 
 ## Write the spec
 
