@@ -1,67 +1,47 @@
 #!/usr/bin/env python3
-"""Fail when the Factory skill drops a decided Ship rule."""
+"""Fail when ship-factory drops a decided Ship rule."""
 
 from pathlib import Path
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILLS = ROOT / "skills"
+SHIP_FACTORY = ROOT / "skills" / "ship-factory" / "SKILL.md"
 
-SHIP_RULE = (
-    'an explicit "ship it" authorizes factory to merge and release the change to production '
-    "once required checks pass, verify meets the approved criteria, and blast radius supports releasing the change."
-)
-CLEANUP_RULE = "factory deletes the merged task's remote branch by default when it is safe to remove."
+RULES = {
+	"the production release rule for ship it": (
+		'an explicit "ship it" authorizes factory to merge and release the change to production '
+		"once required checks pass, verify meets the approved criteria, and blast radius supports releasing the change."
+	),
+	"the default remote-branch cleanup rule": (
+		"factory deletes the merged task's remote branch by default when it is safe to remove."
+	),
+}
 
 
 def normalize(text: str) -> str:
-    return (
-        text.replace("\u201c", '"')
-        .replace("\u201d", '"')
-        .replace("\u2018", "'")
-        .replace("\u2019", "'")
-        .lower()
-    )
-
-
-def frontmatter(text: str) -> str:
-    if not text.startswith("---"):
-        return ""
-    end = text.find("\n---", 3)
-    if end == -1:
-        return ""
-    return text[3:end]
-
-
-def factory_skills() -> list[Path]:
-    found: list[Path] = []
-    if not SKILLS.exists():
-        return found
-    for path in SKILLS.rglob("SKILL.md"):
-        if "factory-playbook-design-draft" in frontmatter(path.read_text()):
-            found.append(path)
-    return found
+	return (
+		text.replace("“", '"')
+		.replace("”", '"')
+		.replace("‘", "'")
+		.replace("’", "'")
+		.lower()
+	)
 
 
 def main() -> int:
-    files = factory_skills()
-    if not files:
-        print("Factory skill is missing. Expected a SKILL.md named factory-playbook-design-draft.", file=sys.stderr)
-        return 1
-    failed = False
-    for path in files:
-        text = normalize(path.read_text())
-        relative = path.relative_to(ROOT)
-        if SHIP_RULE not in text:
-            print(f"{relative} is missing the production release rule for ship it.", file=sys.stderr)
-            failed = True
-        if CLEANUP_RULE not in text:
-            print(f"{relative} is missing the default remote-branch cleanup rule.", file=sys.stderr)
-            failed = True
-        if SHIP_RULE in text and CLEANUP_RULE in text:
-            print(f"Factory ship rules are present in {relative}.")
-    return 1 if failed else 0
+	relative = SHIP_FACTORY.relative_to(ROOT)
+	if not SHIP_FACTORY.is_file():
+		print(f"{relative} is missing.", file=sys.stderr)
+		return 1
+	text = normalize(SHIP_FACTORY.read_text())
+	missing = [label for label, rule in RULES.items() if rule not in text]
+	for label in missing:
+		print(f"{relative} is missing {label}.", file=sys.stderr)
+	if missing:
+		return 1
+	print(f"{relative} has both Ship rules.")
+	return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+	sys.exit(main())

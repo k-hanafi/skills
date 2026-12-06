@@ -9,7 +9,6 @@ Factory takes a change through four phases: Spec, Build, Verify, and Ship. Each 
 | `build-factory` | Builds the approved spec on its own branch and opens one PR. |
 | `verify-factory` | Proves the PR meets the spec with real runs. |
 | `ship-factory` | Gets the PR to merge-ready, and releases it on an explicit "ship it". |
-| `factory-playbook-design-draft` | The design behind the four phases. |
 
 ## Factory stands alone
 
@@ -18,7 +17,7 @@ Factory doesn't depend on any skill outside this folder, so you can copy the fol
 - another skill in `factory/skills`.
 - an optional companion listed in `COMPANIONS` in that script. Each companion is public, and the step that names it works without it.
 
-Your own skills can still build on Factory. For example, a personal skill can say which Notion workspace holds your specs. Factory itself only says to keep specs where the repo's `AGENTS.md` says they live.
+Every spec lives in a private Notion page that Spec creates through the Notion MCP. Your own skills can build on that. For example, a personal skill can say which Notion workspace holds your specs.
 
 ## Layout
 
@@ -27,6 +26,7 @@ factory/
 	plugin.json                 plugin manifest for Cursor and Codex
 	.claude-plugin/plugin.json  plugin manifest for Claude
 	skills/<slug>/SKILL.md      one folder per skill
+	docs/design.md              the design behind the skills, for people to read
 	evals/                      checks and evals for the skills
 ```
 
