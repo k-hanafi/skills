@@ -12,7 +12,7 @@ These are real asks. Use them to judge whether a draft would have failed.
 
 **Good second pass:** primary writeups (Anthropic multi-agent research, LangChain Open Deep Research, Temporal + Braintrust) **plus** the arXiv / lab papers those systems cite, not just the product blogs. Frontier teams build a **research harness** and treat the search vendor as one swappable activity. Then instantiate: unsupervised weekly intel on 10 hospitality accounts in Canada.
 
-**Lesson:** if they already have a frame, the research must name components they could not have written themselves. On an agent-architecture ask, blogs without papers is still a thin pass.
+**Lesson:** if they already have a frame, the research must name components they could not have written themselves. On an agent-architecture ask, product blogs alone are a thin pass. Open the engineering writeups of the teams that run the system, and add the papers those writeups cite when a paper carries the design.
 
 ## Pass: AI services firm breaks down a vague client destination
 
@@ -71,3 +71,17 @@ These are real asks. Use them to judge whether a draft would have failed.
 - "look this up… how do world-class researchers actually use X"
 - "I imagine they always… is that right?"
 - "pilot vs platform" / "this seems like a massive and ambiguous client problem"
+
+## Fail: papers when they wanted frontier companies
+
+**Ask (campaign17, 2026-12-05):** how do agent-brokered marketplaces build an agent-native data foundation, so that an interview agent asks the right person the right question? They named Boardy.
+
+**First pass:** half company sources (Boardy, Mercor) and half arXiv (a temporal knowledge graph paper and two interviewer-agent papers). The table gave the papers equal weight.
+
+**Their correction:** "Look more into companies that really perfected this marketplace model in the ai era. this includes boardy, and from the data side mercor and micro1. Engineering blogs are really effective for this… Ai frontier startups have the most signal. They typically post alot of engineering gold in twitter and on their blogs."
+
+**Good second pass:** the engineering blogs, public docs, founder interviews, and engineer posts of Boardy, Mercor, micro1, and their peers. A paper appears only where a company writeup points at one.
+
+**Their follow-up:** "also github is a major source of signal. for example look at this. https://github.com/HelixDB/helix-foundry". That repo held the ontology types, the agent's question format, and the company-research prompt, which no blog post showed.
+
+**Lesson:** when companies run the practice in production, their engineering writeups and their open-source code are the answer. A paper earns a place when it explains a piece that no company has written up, or when the user asks how the method works.
