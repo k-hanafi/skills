@@ -15,7 +15,7 @@
       "name": "factory",
       "source": "./factory",
       "description": "Factory: take a change through Spec, Build, Verify, and Ship.",
-      "version": "1.2.0"
+      "version": "1.2.1"
     }
   ]
 }

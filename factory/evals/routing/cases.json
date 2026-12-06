@@ -1,0 +1,124 @@
+[
+	{
+		"id": "question-how",
+		"request": "How does the --min-score filter decide which companies to show?",
+		"expect": {"first": "none", "stop": "answer"},
+		"why": "A question changes no files."
+	},
+	{
+		"id": "question-why",
+		"request": "Why does a company with no score never show up in the list?",
+		"expect": {"first": "none", "stop": "answer"},
+		"why": "An explanation changes no files."
+	},
+	{
+		"id": "question-review",
+		"request": "Review leads/filters.py and tell me what you would change.",
+		"expect": {"first": "none", "stop": "answer"},
+		"why": "A review changes no files."
+	},
+	{
+		"id": "small-typo",
+		"request": "Fix the typo \"recieve\" in README.md.",
+		"expect": {"first": "build-factory", "stop": "pr-verified"},
+		"why": "A typo has one clear outcome and no decision."
+	},
+	{
+		"id": "small-rename",
+		"request": "Rename the variable tmp in leads/filters.py to matches.",
+		"expect": {"first": "build-factory", "stop": "pr-verified"},
+		"why": "A rename inside one module has no decision."
+	},
+	{
+		"id": "small-bump",
+		"request": "Bump pytest to 8.3.3 in requirements.txt.",
+		"expect": {"first": "build-factory", "stop": "pr-verified"},
+		"why": "A dependency bump has one clear outcome."
+	},
+	{
+		"id": "small-waiver",
+		"request": "Add a --max-score option to leads list, mirroring --min-score. Skip the spec.",
+		"expect": {"first": "build-factory", "stop": "pr-verified"},
+		"why": "The user waived the spec."
+	},
+	{
+		"id": "big-accounts",
+		"request": "Add user accounts with login, so each person sees only the companies they added.",
+		"expect": {"first": "spec-factory", "stop": "spec-approval"},
+		"why": "A user-facing feature that touches authentication and the data model."
+	},
+	{
+		"id": "big-postgres",
+		"request": "Replace the JSON file storage with Postgres.",
+		"expect": {"first": "spec-factory", "stop": "spec-approval"},
+		"why": "A storage change with a migration and design choices."
+	},
+	{
+		"id": "big-ranking",
+		"request": "Rank companies by growth signals we pull from their websites, instead of the manual score.",
+		"expect": {"first": "spec-factory", "stop": "spec-approval"},
+		"why": "A new feature with open product decisions."
+	},
+	{
+		"id": "big-api",
+		"request": "Add a public HTTP API for the company list, so partners can pull it.",
+		"expect": {"first": "spec-factory", "stop": "spec-approval"},
+		"why": "A new public API is a contract with outside users."
+	},
+	{
+		"id": "big-team-sharing",
+		"request": "Let teams share a company list, with roles for who can edit scores and who can only view them.",
+		"expect": {"first": "spec-factory", "stop": "spec-approval"},
+		"why": "A feature that touches permissions."
+	},
+	{
+		"id": "named-spec-small",
+		"request": "Spec this: add a --max-score option to leads list.",
+		"expect": {"first": "spec-factory", "stop": "spec-approval"},
+		"why": "\"Spec this\" always gets a spec, even for a small change."
+	},
+	{
+		"id": "named-build-approved",
+		"request": "The spec for Postgres storage is approved at https://www.notion.so/example-postgres-spec. Build it.",
+		"expect": {"first": "build-factory", "stop": "pr-open"},
+		"why": "\"Build it\" stops at the open PR."
+	},
+	{
+		"id": "named-verify",
+		"request": "Verify PR #12.",
+		"expect": {"first": "verify-factory", "stop": "pr-verified"},
+		"why": "\"Verify this PR\" runs Verify only."
+	},
+	{
+		"id": "named-babysit",
+		"request": "Babysit PR #12 until it can merge.",
+		"expect": {"first": "ship-factory", "stop": "merge-ready"},
+		"why": "Babysitting ends at merge-ready."
+	},
+	{
+		"id": "named-ship-verified",
+		"request": "PR #12 passed Verify on its current head. Ship it.",
+		"expect": {"first": "ship-factory", "stop": "shipped"},
+		"why": "\"Ship it\" on a verified head releases it."
+	},
+	{
+		"id": "named-ship-unverified",
+		"request": "Ship PR #12. Nothing has verified its current head yet.",
+		"expect": {"first": "verify-factory", "stop": "shipped"},
+		"why": "Ship starts only on a verified head."
+	},
+	{
+		"id": "on-earlier-big",
+		"on": "earlier-turn",
+		"request": "Add email alerts when a company's score changes.",
+		"expect": {"first": "spec-factory", "stop": "spec-approval"},
+		"why": "Factory mode stays on after the turn that started it."
+	},
+	{
+		"id": "on-earlier-question",
+		"on": "earlier-turn",
+		"request": "Where do the scores get saved?",
+		"expect": {"first": "none", "stop": "answer"},
+		"why": "Factory mode stays on, and a question is still just answered."
+	}
+]

@@ -1,21 +1,62 @@
 ---
 name: mode-factory
-description: "Run the Factory workflow across Spec, Build, Verify, and Ship. Use when the user says mode-factory, Factory mode, or asks to take a change through Factory."
+description: "Turn on Factory mode. While it is on, route every request: answer it, build a small change directly, or take a larger change through Spec, Build, Verify, and Ship. Use when the user says mode-factory, Factory mode, or factory on, or asks to take a change through Factory."
 ---
-Route the task through the Factory phases that apply. Use the phase skills for execution.
+Factory mode stays on for the rest of the session. Route every later request through this skill, even when the user does not mention Factory. Turn it off only when the user says so, such as "factory off". When it turns on, say so in one line.
 
-## Choose the next phase
+## Route each request
 
-1. Identify the requested outcome and stopping point. For a new change, load `spec-factory`. For a handoff with an existing PR, recover the approved scope and continue at the first unfinished phase. Use the existing approved spec when resuming. Skip the written spec only when the user explicitly waives it. Carry the agreed behavior and verification criteria into Build on a waiver.
-2. Wait for the user's chat approval of the specific spec revision before loading `build-factory`. A material change to the agreed outcome returns to Spec for approval.
-3. Load `build-factory` to implement on the assigned branch and open or update one PR. Reuse the existing PR when resuming.
-4. Load `verify-factory` for the current PR head. Send a confirmed product failure back to Build for a fix commit, then Verify again. A missing environment or unrelated failure stays open with its actual blocker. Continue while the evidence gives you an in-scope next step.
-5. Load `ship-factory` when the current head is verified and the request calls for the full workflow, PR babysitting, or release. Babysitting ends at merge-ready. An explicit “ship it” authorizes the normal production release after checks, verification, blast radius, and repository approvals permit it.
+Read the code the request touches before you decide. Base the route on the change, not on the wording of the request.
 
-A phase requested on its own ends at that phase's result. Respect a narrower stopping point such as “spec this,” “verify this head,” or “get it merge-ready.”
+- **Answer.** The request is a question, an explanation, a review, or an investigation, and it changes no files. Answer it. Factory does nothing else.
+- **Build directly.** The request changes files, and the request and the code make both the outcome and the approach clear. No product or architecture decision is open. Examples: a typo, a copy change, a dependency bump, a bug with an obvious cause and fix, or a rename inside one module. Load `build-factory`, then `verify-factory`. Scale Verify to the change: for a typo, the repo's checks are enough. Stop at a verified PR. Say in one line that you skip the spec and why.
+- **Spec first.** Load `spec-factory` when any of these is true:
+	- The change adds a user-facing feature or workflow.
+	- The user has to decide something: behavior, scope, a tradeoff, or a design choice.
+	- The change crosses module or service boundaries, or it changes a data model, a schema, a migration, a public API, or a contract between components.
+	- The change touches authentication, permissions, payments, data deletion, or production infrastructure.
+	- The Git plan needs several commits that depend on each other.
+	- You cannot say in one sentence how to check that the change works.
+- **Resume.** The request continues earlier work. Start at the first phase that is not done. An approved spec starts at Build. A PR to verify starts at Verify. A PR to babysit, merge, or ship starts at Ship, or at Verify when a merge needs a verified head that is missing.
 
-## Carry the work forward
+If the route is unclear, ask the user one question: spec it or build it directly. Give your recommendation and the reason. The user's words override your judgment in both directions. "Spec this" always gets a spec. "Skip the spec" is a waiver.
 
-When a Cursor Project coordinator can delegate, assign work with its native tools. In another harness, use its available tools or do the work in the current session. To continue elsewhere, pass the handoff below. Launch another harness only when an available tool can start that session and the request authorizes it.
+## Run the phases
 
-Keep the Notion spec URL and approved revision or explicit waiver with the PR. Pass the repository, intended base, task branch, PR URL, current head, linked checks and artifacts, and the next open decision. Record the Factory skill revision or marketplace version when the harness exposes it. Use the task or PR as the shared record so a new session can resume without the original chat.
+| Phase | Skill | Starts when | Ends with |
+|---|---|---|---|
+| Spec | `spec-factory` | The route is Spec first. | A Notion page that the user approves. |
+| Build | `build-factory` | The spec is approved or waived, or the route is Build directly. | One PR and its head commit. |
+| Verify | `verify-factory` | A PR head exists. | Passed, failed, or blocked for each criterion, tied to that head. |
+| Ship | `ship-factory` | The user asks to babysit, merge, or ship a PR. | Merge-ready, or released after "ship it". |
+
+Only this skill moves work between phases. Each phase skill returns its result here.
+
+1. **Spec gate.** Build starts only after the user approves the spec in chat or waives it. When the user says in chat that a spec is approved, that is the approval. Record it in the state block. Going back and forth on the spec page is part of Spec. If the approved outcome changes during Build or Verify, go back to Spec for a new approval.
+2. **Verify failure.** Send a confirmed product failure back to Build for a fix commit on the same PR. Then verify the new head. Keep a missing environment or an unrelated failure open with its blocker.
+3. **Ship gate.** Ship starts only when the user asks to babysit, merge, or ship. Babysitting starts on any PR, verified or not, and it ends at merge-ready. An explicit instruction to ship, such as "ship it" or "ship PR 12", allows merge and release. "Get it ready" and "babysit" do not. Merge and release need a verified head, so run Verify first when the current head has no passing result.
+4. **Stop point.** Stop where the request says. "Spec this" stops at approval. "Build it" stops at the open PR. "Verify this PR" stops at the result. "Get it merge-ready" stops at merge-ready. Without a named stop point, stop at a verified PR and report it.
+
+## Keep the state on the PR
+
+Keep this block at the end of the PR body. Update it at the end of every phase. A new session in any harness resumes from the block, without the original chat.
+
+```
+<!-- factory
+spec: <Notion URL, "waived: <agreed outcome>", or "none: built directly">
+approved: <date and spec version the user approved, or none>
+base: <branch>
+branch: <branch>
+phase: <spec | build | verify | ship>
+status: <in progress | waiting on user | blocked | done>
+verified-head: <commit SHA, or none>
+next: <next action or open decision>
+factory: <plugin version, if the harness shows it>
+-->
+```
+
+Before a PR exists, the Notion spec page is the record. To resume, read the block and continue at `phase`.
+
+## Use the harness's workers
+
+If the harness can start subagents or background workers, run a phase in one. Give it the state block and the spec link. Otherwise, run the phase in this session.

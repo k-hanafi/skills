@@ -4,7 +4,7 @@ Factory takes a change through four phases: Spec, Build, Verify, and Ship. Each 
 
 | Skill | Phase |
 |---|---|
-| `mode-factory` | Runs the phases a request needs, in order. |
+| `mode-factory` | Turns on Factory mode. While it is on, it routes every request: answers it, builds a small change directly, or takes a larger change through the phases. |
 | `spec-factory` | Turns a request into a spec for approval. |
 | `build-factory` | Builds the approved spec on its own branch and opens one PR. |
 | `verify-factory` | Proves the PR meets the spec with real runs. |
