@@ -2,7 +2,7 @@
 name: mode-factory
 description: "Run the Factory workflow across Spec, Build, Verify, and Ship. Use when the user says mode-factory, Factory mode, or asks to take a change through Factory."
 ---
-Route the task through the Factory phases that apply. Read the <mention url="https://app.notion.com/p/429891826e3e81a08fc3d745aa972e4e" /> for design context. Use the phase skills for execution.
+Route the task through the Factory phases that apply. Read `factory-playbook-design-draft` for design context. Use the phase skills for execution.
 
 ## Choose the next phase
 

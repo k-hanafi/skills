@@ -4,7 +4,7 @@ description: "Implement an approved Factory spec or explicitly waived task on an
 ---
 Implement the approved scope and leave one PR ready for Verify.
 
-Read and write specs where the repository's `AGENTS.md` says specs live. If it does not say, ask before you read or write one.
+Read the spec from the link Spec returned. Use the Notion MCP unless the user's Notion routing rule names another tool for that workspace.
 
 1. Read the Notion spec and its approval, or the explicit waiver and agreed outcomes. Resolve missing approval before edits. Bring a material change in scope or behavior back to the user.
 2. Confirm the repository, intended base, PR target, and assigned task branch. Reuse the task's existing worktree or dedicated cloud checkout. For independent local edits, use the harness's worktree support or a Git worktree when the harness can work in it. Verify the actual working directory and branch before editing. Preserve unfinished work. For an existing PR, continue from its latest task commit.
