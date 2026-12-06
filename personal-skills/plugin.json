@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "personal-skills",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "description": "Khaled's personal skills."
 }
