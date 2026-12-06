@@ -15,6 +15,10 @@ RULES = {
 	"the default remote-branch cleanup rule": (
 		"factory deletes the merged task's remote branch by default when it is safe to remove."
 	),
+	"the merge-commit rule": (
+		"factory merges with a merge commit, so every commit of the pr lands on the target. "
+		"factory does not squash or rebase the pr at merge."
+	),
 }
 
 
@@ -39,7 +43,7 @@ def main() -> int:
 		print(f"{relative} is missing {label}.", file=sys.stderr)
 	if missing:
 		return 1
-	print(f"{relative} has both Ship rules.")
+	print(f"{relative} has every Ship rule.")
 	return 0
 
 

@@ -14,7 +14,7 @@ Read the spec from its Notion page. Use the Notion MCP.
 
 ## Release and clean up
 
-1. If the request was babysitting, report the merge-ready head, checks, and remaining human actions. For an authorized production release, recheck the head, required checks and approvals, Verify evidence, and release risks before merging through the repository's normal path.
+1. If the request was babysitting, report the merge-ready head, checks, and remaining human actions. For an authorized production release, recheck the head, required checks and approvals, Verify evidence, and release risks before merging through the repository's normal path. Factory merges with a merge commit, so every commit of the PR lands on the target. Factory does not squash or rebase the PR at merge. If the repository does not allow merge commits, stop and tell the user.
 2. Follow the deployment caused by the merge, or run the repository's normal production release when it is separate. Confirm the deployed revision and rollout status with the production provider. If the rollout is blocked or fails, report the blocker and actual production status.
 3. After confirmed merge, clean up task-owned local worktrees and local branches when safe. Factory deletes the merged task's remote branch by default when it is safe to remove. A branch is safe to remove when its tip has not advanced since merge and no dependent PR or active session needs it. Preserve dirty worktrees, unpublished work, and shared branches. Treat an already-deleted branch as complete. Let cloud hosts dispose of their dedicated workspaces.
 
