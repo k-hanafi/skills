@@ -1,0 +1,124 @@
+name: Plugin install probe
+
+# scripts/plugin_probe_relevant.py decides whether to run. It looks at files
+# under the plugin folders only:
+#   factory/**
+#   personal-skills/**
+# The workflow also runs scripts/ that it uses, so a change to the runner is tested.
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: plugin-probe-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  decide:
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.decide.outputs.run }}
+      plugins: ${{ steps.decide.outputs.plugins }}
+      ref: ${{ steps.decide.outputs.ref }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Decide whether a plugin changed
+        id: decide
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          BEFORE_SHA: ${{ github.event.before }}
+          AFTER_SHA: ${{ github.sha }}
+        run: python3 scripts/plugin_probe_relevant.py
+
+      - name: Skip when no plugin changed
+        if: success() && steps.decide.outputs.run != 'true'
+        env:
+          REASON: ${{ steps.decide.outputs.reason }}
+        run: echo "::notice title=Plugin install probe skipped::$REASON"
+
+  claude-marketplace:
+    name: Claude Code marketplace install (fresh install from GitHub)
+    needs: decide
+    if: needs.decide.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      # The PR head, not the merge commit GitHub builds for pull_request, so the
+      # probe files and manifest versions match the ref that is installed.
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ needs.decide.outputs.ref }}
+
+      - name: Skip when CLAUDE_CODE_OAUTH_TOKEN is not set
+        id: auth
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          if [ -z "$CLAUDE_CODE_OAUTH_TOKEN" ]; then
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=Plugin install probe skipped::CLAUDE_CODE_OAUTH_TOKEN is not set. Add that repository secret to run the Claude Code marketplace install probe."
+          else
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install Claude Code
+        if: steps.auth.outputs.present == 'true'
+        run: |
+          curl -fsSL https://claude.ai/install.sh | bash
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          "$HOME/.local/bin/claude" --version
+
+      - name: Fresh marketplace install and probes
+        if: steps.auth.outputs.present == 'true'
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          REF: ${{ needs.decide.outputs.ref }}
+          PLUGINS: ${{ needs.decide.outputs.plugins }}
+        run: |
+          unset ANTHROPIC_API_KEY
+          python3 scripts/run_plugin_probes.py --tool claude --ref "$REF" --plugins "$PLUGINS" --trials 2
+
+  cursor-plugin-dir:
+    name: Cursor CLI files through its loader (--plugin-dir, not a marketplace install)
+    needs: decide
+    if: needs.decide.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      # The PR head, not the merge commit GitHub builds for pull_request, so the
+      # probe files and manifest versions match the ref that is installed.
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ needs.decide.outputs.ref }}
+
+      - name: Skip when CURSOR_API_KEY is not set
+        id: auth
+        env:
+          CURSOR_API_KEY: ${{ secrets.CURSOR_API_KEY }}
+        run: |
+          if [ -z "$CURSOR_API_KEY" ]; then
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=Cursor probe skipped::CURSOR_API_KEY is not set. Add that repository secret to run the Cursor probe."
+          else
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install the Cursor CLI
+        if: steps.auth.outputs.present == 'true'
+        run: |
+          curl https://cursor.com/install -fsS | bash
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          "$HOME/.local/bin/cursor-agent" --version
+
+      - name: Probes through Cursor's plugin loader
+        if: steps.auth.outputs.present == 'true'
+        env:
+          CURSOR_API_KEY: ${{ secrets.CURSOR_API_KEY }}
+          PLUGINS: ${{ needs.decide.outputs.plugins }}
+        run: python3 scripts/run_plugin_probes.py --tool cursor --plugins "$PLUGINS" --trials 2
