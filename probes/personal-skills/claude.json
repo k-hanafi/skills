@@ -1,0 +1,10 @@
+{
+  "skill": "claude",
+  "probes": [
+    {
+      "id": "claude-code-model",
+      "question": "Using only the skills available to you, use the claude skill and answer from it: which model does it say to start Claude Code with? Reply with the model name only.",
+      "expect": ["^\\W*opus\\W*$"]
+    }
+  ]
+}

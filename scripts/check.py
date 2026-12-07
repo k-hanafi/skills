@@ -3,7 +3,10 @@
 
 Usage:
 	scripts/check.py               check the working tree
-	scripts/check.py --base REF    also require a version bump for each plugin changed since REF
+	scripts/check.py --base REF    also require a version bump for each plugin changed since the merge base with REF
+	scripts/check.py --previous REF
+	                               also require a version bump for each plugin changed between REF and HEAD
+	                               (REF is the commit main pointed at before a push to main)
 """
 
 import argparse
@@ -129,18 +132,32 @@ def parse(version: str) -> tuple[int, ...]:
 	return tuple(int(part) for part in version.split("."))
 
 
-def check_bumps(base: str, current: dict[str, str]) -> None:
+def check_bumps(base: str, current: dict[str, str], since_previous: bool = False) -> None:
+	"""Fail when a plugin changed since base without a higher version.
+
+	A pull request compares against the merge base with base, so only the
+	pull request's own changes count. A push to main (since_previous) compares
+	against base itself, the commit main pointed at before the push.
+	"""
 	shown = subprocess.run(
 		["git", "show", f"{base}:.claude-plugin/marketplace.json"],
 		cwd=ROOT, capture_output=True, text=True,
 	)
 	if shown.returncode != 0:
+		if since_previous:
+			print(f"{base} has no marketplace file, so no earlier main version to compare with.")
 		return
 	before_versions = {entry["name"]: entry["version"] for entry in json.loads(shown.stdout)["plugins"]}
-	fork = subprocess.run(
-		["git", "merge-base", base, "HEAD"],
-		cwd=ROOT, capture_output=True, text=True, check=True,
-	).stdout.strip()
+	if since_previous:
+		fork = subprocess.run(
+			["git", "rev-parse", "--verify", f"{base}^{{commit}}"],
+			cwd=ROOT, capture_output=True, text=True, check=True,
+		).stdout.strip()
+	else:
+		fork = subprocess.run(
+			["git", "merge-base", base, "HEAD"],
+			cwd=ROOT, capture_output=True, text=True, check=True,
+		).stdout.strip()
 	for plugin in sorted(current):
 		edited = subprocess.run(["git", "diff", "--quiet", fork, "--", plugin], cwd=ROOT).returncode != 0
 		added = subprocess.run(
@@ -157,7 +174,11 @@ def check_bumps(base: str, current: dict[str, str]) -> None:
 
 def main() -> int:
 	parser = argparse.ArgumentParser()
-	parser.add_argument("--base", help="git ref to compare plugin versions against")
+	parser.add_argument("--base", help="git ref to compare plugin versions against (pull request base)")
+	parser.add_argument(
+		"--previous",
+		help="the commit main pointed at before a push to main; require a version bump for each plugin changed since it",
+	)
 	args = parser.parse_args()
 
 	seen: dict[str, Path] = {}
@@ -167,6 +188,8 @@ def main() -> int:
 	current = check_versions()
 	if args.base:
 		check_bumps(args.base, current)
+	if args.previous:
+		check_bumps(args.previous, current, since_previous=True)
 
 	for error in errors:
 		print(error, file=sys.stderr)
