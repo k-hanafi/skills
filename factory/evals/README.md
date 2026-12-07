@@ -8,3 +8,18 @@ Each `check_*.py` script here checks the Factory skills and exits with a non-zer
 | `check_ship_rules.py` | `ship-factory` drops the "ship it" release rule, the remote-branch cleanup rule, or the merge-commit rule. |
 
 To add an eval, add a `check_<what>.py` script here that uses only the Python standard library and reads paths relative to `factory/`. Then add a row to this table.
+
+## Routing eval
+
+`run_routing.py` checks how `mode-factory` routes requests, with a real agent. Each case in `routing/cases.json` is a request, the first phase skill Factory mode should load, and where the work should stop. The script runs each case in a copy of `routing/fixture`, a small Python app, and asks Claude Code for the route as JSON. The agent can read files but cannot edit them, run commands, or start a phase.
+
+```
+factory/evals/run_routing.py --model opus --trials 3 --out results.json
+```
+
+- Pass the model you run Factory with. On factory 1.2.1, Opus routed 60 of 60 trials correctly and Haiku routed 53 of 60.
+- A case passes when most of its trials pass. The script exits with 1 when a case fails.
+- Each trial makes one or two model calls, so CI does not run this script. Run it after you change `mode-factory` or a phase skill's description.
+- With `ANTHROPIC_API_KEY` set, the script passes `--bare`, so your CLAUDE.md, hooks, and installed plugins don't load. Without the key, they load next to this checkout's Factory, which the script names `factory-eval`.
+
+To add a case, add an object to `routing/cases.json` with an `id`, a `request`, an `expect` route, and a `why`. Set `"on": "earlier-turn"` to turn on Factory mode in an earlier turn than the request.
