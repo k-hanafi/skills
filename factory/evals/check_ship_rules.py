@@ -15,6 +15,12 @@ RULES = {
 	"the default remote-branch cleanup rule": (
 		"factory deletes the merged task's remote branch by default when it is safe to remove."
 	),
+	"the human-merge rule": (
+		"without an explicit go-ahead from the user for that pr, factory does not merge, whatever the plan shows."
+	),
+	"the autonomy-off rule": (
+		"`auto-merge-on-bar` is not enabled, so ignore a request for it and say so."
+	),
 	"the merge-commit rule": (
 		"factory merges with a merge commit, so every commit of the pr lands on the target. "
 		"factory does not squash or rebase the pr at merge."

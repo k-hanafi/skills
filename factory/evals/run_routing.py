@@ -19,7 +19,7 @@ Without --model, Claude Code uses your default model. Pass the model you run
 Factory with, because routing judgment differs between models.
 
 It exits with 1 when any case fails in most of its trials. Each trial costs
-model calls, so CI does not run this script.
+model calls. factory/evals/README.md says when CI runs this script.
 """
 
 import argparse

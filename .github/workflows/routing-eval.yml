@@ -1,0 +1,68 @@
+name: Routing eval
+
+# factory/evals/routing_relevant.py applies the path filter. A paths key here
+# would also block the run-routing-eval label, which has to run when those
+# paths did not change. The filter is:
+#   factory/skills/mode-factory/**
+#   factory/skills/*/SKILL.md
+# A SKILL.md hit still skips the eval when its frontmatter description is unchanged.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled]
+  workflow_dispatch:
+
+concurrency:
+  group: routing-eval-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  routing-eval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Decide whether this change is routing-relevant
+        id: decide
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          EVENT_ACTION: ${{ github.event.action }}
+          LABEL_NAME: ${{ github.event.label.name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: python3 factory/evals/routing_relevant.py
+
+      - name: Skip when this change is not routing-relevant
+        if: success() && steps.decide.outputs.run != 'true'
+        env:
+          REASON: ${{ steps.decide.outputs.reason }}
+        run: echo "::notice title=Routing eval skipped::$REASON"
+
+      - name: Skip when CLAUDE_CODE_OAUTH_TOKEN is not set
+        id: auth
+        if: steps.decide.outputs.run == 'true'
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          if [ -z "$CLAUDE_CODE_OAUTH_TOKEN" ]; then
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=Routing eval skipped::CLAUDE_CODE_OAUTH_TOKEN is not set. Add that repository secret to run the routing eval. The job is skipping the eval instead of failing."
+          else
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install Claude Code
+        if: steps.decide.outputs.run == 'true' && steps.auth.outputs.present == 'true'
+        run: |
+          curl -fsSL https://claude.ai/install.sh | bash
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          "$HOME/.local/bin/claude" --version
+
+      - name: Run the routing eval
+        if: steps.decide.outputs.run == 'true' && steps.auth.outputs.present == 'true'
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          unset ANTHROPIC_API_KEY
+          python3 factory/evals/run_routing.py --model opus

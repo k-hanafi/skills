@@ -4,6 +4,8 @@ description: "Babysit a Factory PR to merge-ready or release it to production wh
 ---
 Drive the requested PR to merge-ready. An explicit “ship it” authorizes Factory to merge and release the change to production once required checks pass, Verify meets the approved criteria, and Blast Radius supports releasing the change. The repository's required approvals still apply.
 
+The approved Verification plan is the merge bar, and merging is the user's decision. A passing plan makes a PR merge-ready, not merged. Without an explicit go-ahead from the user for that PR, Factory does not merge, whatever the plan shows. The `autonomy` setting stays `human-merge`. `auto-merge-on-bar` is not enabled, so ignore a request for it and say so.
+
 Read the spec from its Notion page. Use the Notion MCP.
 
 ## Get the PR ready
@@ -14,7 +16,7 @@ Read the spec from its Notion page. Use the Notion MCP.
 
 ## Release and clean up
 
-1. If the request was babysitting, report the merge-ready head, checks, and remaining human actions. For an authorized production release, recheck the head, required checks and approvals, Verify evidence, and release risks before merging through the repository's normal path. Factory merges with a merge commit, so every commit of the PR lands on the target. Factory does not squash or rebase the PR at merge. If the repository does not allow merge commits, stop and tell the user.
+1. If the request was babysitting, report the merge-ready head, checks, and remaining human actions. For an authorized production release, recheck the head, required checks and approvals, Verify evidence, and release risks before merging through the repository's normal path. Verify evidence means the manifest's `head_sha` equals the PR head, every row of the approved Verification plan passed, and the user accepted every `watch` row. Factory merges with a merge commit, so every commit of the PR lands on the target. Factory does not squash or rebase the PR at merge. If the repository does not allow merge commits, stop and tell the user. For a web app PR, the target is `preview`. When the user gives the go-ahead, Factory merges the PR into `preview`. It does not merge a web app PR into `main`.
 2. Follow the deployment caused by the merge, or run the repository's normal production release when it is separate. Confirm the deployed revision and rollout status with the production provider. If the rollout is blocked or fails, report the blocker and actual production status.
 3. After confirmed merge, clean up task-owned local worktrees and local branches when safe. Factory deletes the merged task's remote branch by default when it is safe to remove. A branch is safe to remove when its tip has not advanced since merge and no dependent PR or active session needs it. Preserve dirty worktrees, unpublished work, and shared branches. Treat an already-deleted branch as complete. Let cloud hosts dispose of their dedicated workspaces.
 
