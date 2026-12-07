@@ -9,6 +9,14 @@
 
 Factory does not enable `auto-merge-on-bar`. If a spec, a request, or a state block asks for it, treat the PR as `human-merge` and tell the user the setting is not enabled.
 
+## Merge target for a web app
+
+For web app work, the default merge target is the `preview` branch. A PR merges straight into `preview`. It does not merge into `main`. The team is small, so there is no other branch in between.
+
+The user still decides each merge. `human-merge` is the only active setting, and it applies to merges into `preview` the same way.
+
+Later, when the user trusts the verification loop, PRs will merge straight to `main`. That move is documented and off. Factory does not make it, and it does not turn on `auto-merge-on-bar`.
+
 ## The future loop
 
 When the user chooses to turn it on, the loop is this.
