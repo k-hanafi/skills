@@ -14,6 +14,7 @@ references/notion.md describes the page that this script creates.
 """
 
 import json
+import re
 import subprocess
 import sys
 import time
@@ -29,7 +30,7 @@ STATUS_GROUPS = ["To-do", "To-do", "In progress", "In progress", "Complete"]
 PRIORITIES = ["Low", "Medium", "High"]
 PRIORITY_COLORS = ["gray", "yellow", "red"]
 PHASE_COLORS = ["blue", "yellow", "purple", "green", "orange", "pink", "brown", "red"]
-SHOWN = ["Task", "Status", "Blocked by", "Links", "Owner"]
+SHOWN = ["ID", "Task", "Status", "Blocked by", "Links", "Owner"]
 MAX_WORDS = 10
 MAX_CHARS = 70
 SECTIONS = [("decisions", "Decisions"), ("not_yet_specified", "Not yet specified"), ("out_of_scope", "Out of scope")]
@@ -44,6 +45,9 @@ def check(spec: dict) -> list[str]:
 	for field in ("sprint", "northstar"):
 		if not str(spec.get(field) or "").strip():
 			errors.append(f"{field} is missing")
+	prefix = str(spec.get("prefix") or "")
+	if not re.fullmatch(r"[A-Z]{2,4}", prefix):
+		return errors + ["prefix must be two to four capital letters, such as MKT"]
 	if spec.get("status", "Active") not in ("Planned", "Active", "Complete"):
 		errors.append("status must be Planned, Active, or Complete")
 	phases = spec.get("phases") or []
@@ -62,10 +66,8 @@ def check(spec: dict) -> list[str]:
 		key = task.get("key")
 		where = f"task {index} ({key})"
 		title = str(task.get("task") or "").strip()
-		if not key:
-			errors.append(f"task {index} has no key")
-		elif key in seen:
-			errors.append(f"{where}: key is used twice")
+		if key != f"{prefix}-{index}":
+			errors.append(f"task {index}: key must be {prefix}-{index}, the task id")
 		if not title:
 			errors.append(f"{where}: task is missing")
 		if len(title.split()) > MAX_WORDS or len(title) > MAX_CHARS:
@@ -88,8 +90,7 @@ def check(spec: dict) -> list[str]:
 		for blocker in task.get("blocked_by", []):
 			if blocker not in seen:
 				errors.append(f"{where}: blocked_by names {blocker}, which is not an earlier task")
-		if key:
-			seen.append(key)
+		seen.append(f"{prefix}-{index}")
 	return errors
 
 
@@ -188,15 +189,23 @@ def create(spec: dict, spec_path: Path) -> None:
 		state_path.write_text(json.dumps(state, indent=1))
 
 	if "page_id" not in state:
+		sprints = spec["workspace"]["sprints_data_source_id"]
+		taken = notion.call("POST", f"/data_sources/{sprints}/query", {
+			"filter": {"property": "Prefix", "rich_text": {"equals": spec["prefix"]}},
+		})["results"]
+		if taken:
+			name = "".join(part["plain_text"] for part in taken[0]["properties"]["Sprint"]["title"])
+			sys.exit(f"The sprint \"{name}\" already uses the prefix {spec['prefix']}. Pick another prefix.")
 		properties = {
 			"Sprint": {"title": text(spec["sprint"])},
+			"Prefix": {"rich_text": text(spec["prefix"])},
 			"Northstar": {"rich_text": text(spec["northstar"])},
 			"Status": {"status": {"name": spec.get("status", "Active")}},
 		}
 		if spec.get("deadline"):
 			properties["Deadline"] = {"date": {"start": spec["deadline"]}}
 		page = notion.call("POST", "/pages", {
-			"parent": {"type": "data_source_id", "data_source_id": spec["workspace"]["sprints_data_source_id"]},
+			"parent": {"type": "data_source_id", "data_source_id": sprints},
 			"properties": properties,
 		})
 		state["page_id"], state["url"] = page["id"], page.get("url", "")
@@ -212,6 +221,8 @@ def create(spec: dict, spec_path: Path) -> None:
 			"is_inline": True,
 			"initial_data_source": {"properties": {
 				"Task": {"title": {}},
+				# Notion numbers the rows from 1 in the order the script creates them.
+				"ID": {"unique_id": {"prefix": spec["prefix"]}},
 				"Phase": {"select": {"options": [{"name": n, "color": c} for n, c in zip(phases, PHASE_COLORS)]}},
 				"Owner": {"people": {}},
 				"Status": {"status": {"options": [
@@ -305,11 +316,17 @@ def create(spec: dict, spec_path: Path) -> None:
 	rows = notion.call("POST", f"/data_sources/{source}/query", {
 		"page_size": 100, "sorts": [{"property": "Created", "direction": "ascending"}],
 	})["results"]
-	found = ["".join(part["plain_text"] for part in row["properties"]["Task"]["title"]) for row in rows]
-	wanted = [task["task"] for task in spec["tasks"]]
+	found = [
+		(
+			"{prefix}-{number}".format(**row["properties"]["ID"]["unique_id"]),
+			"".join(part["plain_text"] for part in row["properties"]["Task"]["title"]),
+		)
+		for row in rows
+	]
+	wanted = [(task["key"], task["task"]) for task in spec["tasks"]]
 	if len(wanted) <= 100 and found != wanted:
-		sys.exit(f"The table order differs from the sprint file.\nIn Notion: {found}\nIn the file: {wanted}")
-	print(f"\nThe sprint has {len(wanted)} tasks in the order of the sprint file.\n{state['url']}")
+		sys.exit(f"The ids or the order in Notion differ from the sprint file.\nIn Notion: {found}\nIn the file: {wanted}")
+	print(f"\nThe sprint has {len(wanted)} tasks with the ids and the order of the sprint file.\n{state['url']}")
 
 
 def main() -> int:

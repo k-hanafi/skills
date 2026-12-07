@@ -1,6 +1,6 @@
 ---
 name: sprint
-description: "Turn a large idea into a sprint: brainstorm with Khaled until he agrees on the scope, then create a Notion sprint page that lists high-level tasks by phase, each small enough for one build session. Use when Khaled says plan a sprint, make a sprint, create the sprint page, break this project into tasks or issues, or brings an idea too large for a few agent sessions. Also use to add tasks to a sprint or to update one. Not for building a task, and not for a change that one session can finish."
+description: "Turn a large idea into a sprint: brainstorm with Khaled until he agrees on the scope, then create a Notion sprint page that lists high-level tasks by phase, each small enough for one build session. Use when Khaled says plan a sprint, make a sprint, create the sprint page, break this project into tasks or issues, or brings an idea too large for a few agent sessions. Also use to add tasks to a sprint, to update one, or to find a task from its id, such as MKT-7. Not for building a task, and not for a change that one session can finish."
 ---
 # Sprint
 
@@ -24,6 +24,7 @@ Use these words with these meanings, in chat and on the page.
 - **Northstar:** one or two sentences that say what Khaled can show when the sprint is done.
 - **Phase:** a named group of tasks. Phases are numbered in the order the work happens.
 - **Task:** one outcome that one build session can finish.
+- **Task id:** the sprint's prefix, a hyphen, and the task's number, such as `MKT-7`. Khaled names a task to a coding agent by its id.
 - **Decision:** something Khaled settled in the brainstorm that later work must follow.
 - **Not yet specified:** work that is in scope but cannot be written as a task yet, because an open question comes first.
 - **Out of scope:** work that Khaled ruled out of this sprint.
@@ -47,6 +48,7 @@ Before you draft, you need an answer or a default for each of these.
 - What the Northstar is.
 - What the sprint covers, and whether it has a real deadline. A sprint can hold tasks that never get done.
 - The phases and their order.
+- The prefix for the task ids.
 - Who owns the tasks.
 - The first real subject, such as the first client, the first user, or the first dataset.
 - What is out of scope.
@@ -65,6 +67,16 @@ Write the draft in chat. Khaled reads the task list as a plan he can hold in his
 - Give each task its context: the decisions that bind it, and the files or pages to read first. The outcome and the context go on the task's own page, not in the table. They let a new session start the task without the brainstorm.
 - Mark a task blocked by another task only when it cannot start before that task ends. A blocker must come earlier in the list.
 
+### Give each task an id
+
+Khaled tells a coding agent which task to build by its id, such as "build MKT-7". An id must be short enough to say aloud and to type from memory.
+
+- Pick one prefix for the sprint: two to four capital letters from the sprint's name, such as `MKT` for a marketplace sprint. Each sprint in the workspace has its own prefix.
+- Number the tasks from 1 in the order of the list. The id is the prefix, a hyphen, and the number.
+- An id never changes. A task keeps its id when its title, its phase, or its status changes.
+- A number is never used twice. A task added later takes the next free number, whichever phase the task is in.
+- Name a task by its id and its title wherever you write about it: in the draft, in a blocker, and in chat.
+
 ### Order the list
 
 - Use three to five phases. Name each one for its part of the project, such as "Data foundation" or "Client side".
@@ -78,7 +90,7 @@ Write the draft in chat. Khaled reads the task list as a plan he can hold in his
 Show these parts, in this order.
 
 1. The Northstar.
-2. The tasks, grouped by phase.
+2. The tasks, grouped by phase. Each line starts with the task id.
 3. Not yet specified.
 4. Out of scope.
 5. The defaults you took.
@@ -97,11 +109,11 @@ The tracker is Notion. [references/notion.md](references/notion.md) describes th
 
 If the `composio` command is missing, or the workspace is reached another way, create the page by hand from [references/notion.md](references/notion.md).
 
-Reply with the link to the sprint, the task list, and each choice you made for him.
+Reply with the link to the sprint, the task list with the ids, and each choice you made for him.
 
 ## Keep the sprint current
 
-- **Add a task:** create it after the other tasks of its phase, with its outcome, its context, and its blockers.
+- **Add a task:** create it after the other tasks of its phase, with its outcome, its context, and its blockers. The tracker gives the task the next free number. Tell Khaled the new id.
 - **Finish a task:** set Status to Done and put the link to the change in Links. Add each decision that the work settled to Decisions.
 - **Clear up an open question:** when a finished task makes a "Not yet specified" item clear, write the item as tasks and remove it from that section.
 - **Drop a task:** set Status to Waived and add one line to Out of scope. Do not delete a task unless Khaled asks.
@@ -109,16 +121,17 @@ Reply with the link to the sprint, the task list, and each choice you made for h
 
 ## What a build session reads
 
-A session that builds one task needs only the sprint page and the task page.
+A session that builds one task needs only the sprint page and the task page. Khaled names the task by its id.
 
-1. Read the Northstar and Decisions on the sprint page.
-2. Read Outcome and Context on the task page.
-3. Set Status to In Progress.
-4. When the change merges, set Status to Done and put its link in Links.
+1. Find the task from its id. [references/notion.md](references/notion.md) gives the calls.
+2. Read the Northstar and Decisions on the sprint page.
+3. Read Outcome and Context on the task page.
+4. Set Status to In Progress.
+5. When the change merges, set Status to Done and put its link in Links.
 
 ## Move to another tracker
 
-Everything that is specific to Notion lives in `references/notion.md` and `scripts/create_sprint.py`. To use another tracker, such as Linear, replace those two files. The stages, the words, and the task rules stay the same.
+Everything that is specific to Notion lives in `references/notion.md` and `scripts/create_sprint.py`. To use another tracker, such as Linear, replace those two files. The stages, the words, and the task rules stay the same. Keep the task ids. If the tracker has ids of its own, such as Linear, use them.
 
 ## Credit
 

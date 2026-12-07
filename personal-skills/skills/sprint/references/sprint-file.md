@@ -10,6 +10,7 @@
 | `workspace.sprints_data_source_id` | Yes | The data source id of the workspace's sprint list. See `references/notion.md`. |
 | `sprint` | Yes | The sprint title. |
 | `northstar` | Yes | One or two sentences. |
+| `prefix` | Yes | The prefix of the task ids: two to four capital letters, such as `MKT`. No other sprint in the list uses it. |
 | `status` | No | `Planned`, `Active`, or `Complete`. The default is `Active`. |
 | `deadline` | No | A date as `YYYY-MM-DD`. Leave the field out when the sprint has no real deadline. |
 | `owner_id` | No | The Notion user id that owns every task. A task's own `owner_id` replaces this value. |
@@ -23,7 +24,7 @@
 
 | Field | Required | Value |
 |---|---|---|
-| `key` | Yes | A short name that is unique in the file, such as `A1`. Only `blocked_by` uses it. Notion never shows it. |
+| `key` | Yes | The task id: the prefix, a hyphen, and the task's place in the list, such as `MKT-1` for the first task. `blocked_by` uses it. Notion shows the same id in the ID field. |
 | `phase` | Yes | The number of the task's phase, starting at 1. |
 | `task` | Yes | The title. At most ten words and 70 characters, with no period at the end. |
 | `outcome` | Yes | One or two sentences that say what is true when the task is done. |
@@ -39,7 +40,9 @@
 ## Rules that the script checks
 
 - Every required field has a value.
-- Every key is unique.
+- The prefix is two to four capital letters, and no other sprint in the list uses it.
+- Every key is the task id for its place in the list.
+- After the run, every task in Notion has the id that the file gives it.
 - The tasks of phase 1 come first, then the tasks of phase 2, and so on.
 - Every `blocked_by` key names an earlier task.
 - Every title fits the length limit and has no period at the end.
@@ -54,11 +57,12 @@
 	},
 	"sprint": "Marketplace MVP: data foundation for both sides",
 	"northstar": "Nicola Wealth and the approved engineers each have a profile built from real sources. An agent drafts one PRD and one ranked list of engineers from those profiles.",
+	"prefix": "MKT",
 	"owner_id": "620a6fa9-27b5-476c-94ec-9c9c4e08a936",
 	"phases": ["Data foundation", "Client side"],
 	"tasks": [
 		{
-			"key": "A1",
+			"key": "MKT-1",
 			"phase": 1,
 			"task": "Create the marketplace database",
 			"status": "Done",
@@ -66,10 +70,10 @@
 			"links": "apps/marketplace-web-app/migrations/0001_marketplace_foundation.sql"
 		},
 		{
-			"key": "A2",
+			"key": "MKT-2",
 			"phase": 1,
 			"task": "Build the MCP server for the brain",
-			"blocked_by": ["A1"],
+			"blocked_by": ["MKT-1"],
 			"outcome": "An agent can find an entity, add a source, read a profile, and write a profile through one MCP server.",
 			"context": [
 				"Decision: every agent reads and writes the database through this server.",
@@ -77,10 +81,10 @@
 			]
 		},
 		{
-			"key": "B1",
+			"key": "MKT-3",
 			"phase": 2,
 			"task": "Add Nicola Wealth and its two representatives",
-			"blocked_by": ["A1"],
+			"blocked_by": ["MKT-1"],
 			"outcome": "One company entity and two representative entities exist, linked with `represents`."
 		}
 	],

@@ -1,6 +1,6 @@
 # The sprint page in Notion
 
-This file describes the page that `scripts/create_sprint.py` creates. Khaled set this layout on 2026-12-05. When you create or edit a sprint by hand, match it exactly.
+This file describes the page that `scripts/create_sprint.py` creates. Khaled set this layout on 2026-12-05 and asked for the task ids on 2026-12-06. When you create or edit a sprint by hand, match it exactly.
 
 ## Sprint lists
 
@@ -17,6 +17,7 @@ No sprint list is on record for the Personal Workspace.
 | Field | Type | Value |
 |---|---|---|
 | Sprint | Title | The sprint title. |
+| Prefix | Text | The prefix of the sprint's task ids, such as `MKT`. No two sprints share a prefix. |
 | Northstar | Text | One or two sentences. |
 | Deadline | Date | Empty when the sprint has no real deadline. |
 | Status | Status | `Planned`, `Active`, or `Complete`. |
@@ -36,6 +37,7 @@ A section with no items has no heading.
 
 | Field | Type | Value |
 |---|---|---|
+| ID | ID | The task id, such as `MKT-7`. The prefix is the sprint's prefix. Notion fills the number. |
 | Task | Title | The task title. |
 | Phase | Select | `Phase 1. Name`, `Phase 2. Name`, and so on. The colors, in phase order, are blue, yellow, purple, green, orange, pink, brown, and red. |
 | Owner | Person | The person who owns the task. |
@@ -59,7 +61,7 @@ The table has one view.
 | Group | By Phase, in manual order, with empty groups shown |
 | Sort | Created, oldest first |
 | Wrap cells | On |
-| Visible fields | Task, Status, Blocked by, Links, Owner, in that order |
+| Visible fields | ID, Task, Status, Blocked by, Links, Owner, in that order |
 | Hidden fields | Phase, Priority, Due, Notes, Blocking, Created |
 
 The first task of each phase is at the top of its group. The sort gives that order, so create the tasks in the order of the list. While the sort is on, Notion does not let a person drag rows.
@@ -71,14 +73,24 @@ Each task's own page holds these blocks.
 1. A second-level heading "Outcome", then one paragraph.
 2. A second-level heading "Context", then one bullet per sentence. A task with no context has no Context heading.
 
+## Find a task from its id
+
+The id `MKT-7` has the prefix `MKT` and the number 7. A person can open the task at `https://www.notion.so/MKT-7`. The Notion search does not find a task by its id, so an agent makes these calls.
+
+1. Find the sprint: `POST /v1/data_sources/{sprint list id}/query` with the filter `{"property": "Prefix", "rich_text": {"equals": "MKT"}}`.
+2. Find the Tasks table: `GET /v1/blocks/{sprint page id}/children`, and take the block of type `child_database`.
+3. Find the data source: `GET /v1/databases/{database id}`, and take the first item of `data_sources`.
+4. Find the task: `POST /v1/data_sources/{id}/query` with the filter `{"property": "ID", "unique_id": {"equals": 7}}`.
+
 ## API calls
 
 The script uses Notion API version `2025-09-03` through `composio proxy`.
 
 | Step | Call |
 |---|---|
+| Check that the prefix is free | `POST /v1/data_sources/{sprint list id}/query` with a filter on Prefix |
 | Create the sprint row | `POST /v1/pages` with the sprint list's data source as the parent |
-| Create the Tasks table | `POST /v1/databases` with the sprint page as the parent, `is_inline` true, and the fields in `initial_data_source` |
+| Create the Tasks table | `POST /v1/databases` with the sprint page as the parent, `is_inline` true, and the fields in `initial_data_source`. The ID field is `{"unique_id": {"prefix": "MKT"}}` |
 | Add Blocked by and Blocking | `PATCH /v1/data_sources/{id}` with a `dual_property` relation that points at the same data source |
 | Find the view | `GET /v1/views?database_id={id}` |
 | Set the view | `PATCH /v1/views/{id}` with `name`, `sorts`, and `configuration` |
@@ -89,6 +101,9 @@ The script uses Notion API version `2025-09-03` through `composio proxy`.
 
 ## Limits
 
+- Notion numbers the rows from 1 in the order they are created, and the count includes deleted rows. Create the ID field with the table. An ID field added to a table that once held 20 deleted rows starts at 21.
+- Never delete the ID field. Notion keeps a deleted field under **Deleted properties**, and a table holds one ID field. The API cannot restore the deleted field, and the API cannot add a new one while the deleted field exists. A person restores the field in Notion: open the table's **Properties**, then **Deleted properties**, then **Restore**.
+- A sprint list needs the Prefix field before the script runs. If the list has no Prefix field, add a Text field named `Prefix`.
 - A view sort needs a field. A sort by the built-in created time fails, so the table has the Created field.
 - A status option takes its group at creation, as `"group": "To-do"`, `"In progress"`, or `"Complete"`. An option with no group lands in To-do.
 - A field id in a response is URL-encoded. Decode it before you send it in a view configuration.
