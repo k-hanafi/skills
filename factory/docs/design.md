@@ -18,19 +18,22 @@ This is the design behind Factory's skills. It is a document for people, not a s
 
 ## Spec
 
-**Result:** A Notion page the user can approve, with a picture of the design, an observable definition of done, and a Git plan for one PR. Use Spec for a feature, bug, refactor, performance problem, hillclimb, or agent loop.
+**Result:** A Notion page the user can approve, with a decision log, a picture of the design, a Verification plan that is the bar for merging, and a Git plan for one PR. Use Spec for a feature, bug, refactor, performance problem, hillclimb, or agent loop.
 
-**Start with the decision that shapes the rest.** Inspect the current behavior and relevant code. Bring the user a small round of questions that can be answered now. Offer a recommended answer and its tradeoff for each. After the answer, update the design and ask the next dependent question. Look up facts the repository can answer. Use the conversation for choices about behavior, scope, constraints, and cost. [Matt Pocock’s grilling skill](https://github.com/mattpocock/skills/blob/f72828b1963140a33111a18bb3c4c64ebac305bc/skills/productivity/grilling/SKILL.md)
+**The interview is interactive on purpose.** The user wants to learn the decision space, not receive a finished design. For every real decision, the agent presents a decision card: options ordered from simple to complex, how each works in plain words, tradeoffs, rough cost, what it locks in, and a recommendation with reasons. The user chooses, and may ask for more research first. Trivia is decided by the agent and listed as defaults. Each decision, the options considered, and the reason go in the decision log. After the design decisions, the agent presents verification options for each claim: existing checks only, a scripted end-to-end run, a desktop run with screen recording, a live-environment check, or an eval set. Each has its complexity, what it proves, what it does not, its fake-pass risk, and a recommendation. The user picks, and the Verification plan is written from those picks.
+
+**Start with the decision that shapes the rest.** Inspect the current behavior and relevant code. Bring the user one decision card, or a small batch of independent ones. After the answer, update the design and present the next dependent card. Look up facts the repository can answer. Use the conversation for choices about behavior, scope, constraints, and cost. [Matt Pocock’s grilling skill](https://github.com/mattpocock/skills/blob/f72828b1963140a33111a18bb3c4c64ebac305bc/skills/productivity/grilling/SKILL.md)
 
 **What goes on the spec page**
 
 1. **Outcome and scope.** Who experiences the change? What happens today? Give a concrete example of the desired result. Identify the nearby work the user wants to leave out.
-2. **Design and assumptions.** Draw the part of the system that changes. Label the entry point, owners, data that crosses each boundary, and relevant failure paths. A sequence diagram suits a request. A state diagram suits retries, cancellation, or an agent loop. Record the tradeoffs the user considered and which choice they made.
-3. **Definition of done.** For each important claim, name the starting state, action, expected observation, pass condition, and artifact Verify will return. For a bug, specify how to reproduce it. For a refactor, name behavior that must survive. For a hillclimb, agree on an evaluation set, baseline, improvement target, and acceptable regressions. For an agent loop, include the stopping condition and a case that exercises it.
-4. **Git implementation plan.** Name the repo, base branch or commit, working branch, and target PR branch. Break the work into reviewable commits in one PR. For each commit, state the change and how to check it. Identify dependencies so parallel workers start from the right code.
-5. **Approval.** Return the Notion link in chat and invite edits. Build starts when the user approves in chat or has explicitly waived the written spec. On a waiver, carry their stated outcome and enough detail to verify it into the build handoff. If the desired behavior changes during implementation, bring the changed decision back to them.
+2. **Decision log.** One row per real decision: the question, the options considered, the choice, the reason, what it locks in, and who chose it. Trivia goes on one "Defaults" line.
+3. **Design and assumptions.** Draw the part of the system that changes. Label the entry point, owners, data that crosses each boundary, and relevant failure paths. A sequence diagram suits a request. A state diagram suits retries, cancellation, or an agent loop.
+4. **Verification plan.** Required. One row per claim: the fixture, the action, machine-checkable assertions, a negative control on the base commit, the evidence, and whether the user reviews it (`watch`) or assertions decide (`auto`). The evidence depends on the kind of change: a scripted end-to-end run with a recording for an API, MCP tool, or backend; before and after screenshots and a screen recording for a UI; a migration replay for data; an eval set with pass thresholds for agent behavior; a behavior-preserving test suite for a refactor. The approved plan is the merge bar.
+5. **Git implementation plan.** Name the repo, base branch or commit, working branch, and target PR branch. Break the work into reviewable commits in one PR. For each commit, state the change and how to check it. Identify dependencies so parallel workers start from the right code.
+6. **Approval.** Return the Notion link in chat and invite edits. Approval covers the decision log and the Verification plan. Build starts when the user approves in chat or has explicitly waived the written spec. On a waiver, carry their stated outcome and enough detail to verify it into the build handoff. If the desired behavior changes during implementation, bring the changed decision back to them.
 
-**Example acceptance criterion.** For an Unscored filter, seed one company with a null score and another with a numeric zero. Select Unscored in the running app. Only the null-score company appears. Clear the filter and both reappear. The expected result tells Verify exactly what its recording must show.
+**Example plan row.** For an Unscored filter, seed one company with a null score and another with a numeric zero. Select Unscored in the running app. Only the null-score company appears. Clear the filter and both reappear. On the base commit there is no Unscored option, so the same run fails there. The expected result tells Verify exactly what its recording must show.
 
 ## Build
 
@@ -53,7 +56,13 @@ Implement the planned commits. Read the complete diff and remove incidental chur
 
 ## Verify
 
-**Result:** Evidence on the PR showing whether the current change meets each acceptance criterion. The verifier judges the evidence against the bar agreed in Spec. If a check fails, the criterion stays open.
+**Result:** Evidence on the PR showing whether the current head meets each row of the approved Verification plan. The verifier judges the evidence against the bar agreed in Spec. If a row fails, it stays open.
+
+**Who verifies.** A spec-first change is verified by a separate agent by default, with a fresh context that reads only the spec, the plan, and the PR. In a Cursor Project that is its own cloud agent with a desktop. A small change that Factory built directly may be verified by the builder in the same session. The user can ask for either.
+
+**Evidence is bound to the head.** Each run starts at a clean tree on the exact head and shows `git rev-parse HEAD` first. Each row also runs on the base commit as a negative control, so a check that cannot fail is caught. Verify publishes an `evidence.json` manifest with the head SHA and a manifest comment on the PR. A push makes earlier evidence stale. In v1, evidence is PR artifacts plus the manifest comment. A `factory-evidence` branch is a possible future addition.
+
+**The user accepts what they chose to watch.** A `watch` row stays awaiting acceptance until the user opens the artifact and accepts it. An `auto` row passes on its assertions and negative control.
 
 **Run the real path.** Find the repository’s existing verification skills and feature map first. Select the procedure that reaches the changed behavior through its normal entry point. Use the repository’s configured checks alongside that run. Where a repo lacks a reusable driver, exercise the real path directly and identify the gap. `create-verification-skill` creates repo-specific drivers. The repo’s maintenance cron runs `maintain-verification-skill` to keep them current. [Create](https://github.com/cursor/plugins/blob/ab87fbc2134ca71833bfb23e44ac4cb398960053/pstack/skills/create-verification-skill/SKILL.md) · [Maintain](https://github.com/cursor/plugins/blob/ab87fbc2134ca71833bfb23e44ac4cb398960053/pstack/skills/maintain-verification-skill/SKILL.md)
 
@@ -73,7 +82,7 @@ Implement the planned commits. Read the complete diff and remove incidental chur
 
 ## Ship
 
-**Ship authority.** “Babysit” takes the PR to merge-ready. An explicit “ship it” authorizes Factory to merge and release the change to production once required checks pass, Verify meets the approved criteria, and Blast Radius supports releasing the change.
+**Ship authority.** “Babysit” takes the PR to merge-ready. An explicit “ship it” authorizes Factory to merge and release the change to production once required checks pass, Verify meets the approved criteria, and Blast Radius supports releasing the change. The approved Verification plan is the merge bar, and merging is the user's decision. A passing plan makes a PR merge-ready, not merged.
 
 Cursor’s babysit playbook has three modes: a single status check, review threads only, and driving a PR to merge-ready. It checks conflicts, review threads, then CI. It reports a conflict and stops before rebasing or force-pushing. It also separates babysitting from permission to merge. Factory would extend that behavior to repair routine conflicts. [Cursor babysit playbook](https://github.com/cursor/plugins/blob/ab87fbc2134ca71833bfb23e44ac4cb398960053/pstack/skills/poteto-mode/playbooks/babysit.md)
 
@@ -88,3 +97,7 @@ Cursor’s babysit playbook has three modes: a single status check, review threa
 Suppose someone merges a change into `main` while your PR is open. Factory can bring `main` into the PR branch with a merge commit, keeping the commits you already pushed. Another method, called rebase, replays the PR’s commits on the new `main`. That changes their IDs and usually requires replacing the branch history on the remote.
 
 Suggested default for review: use the repository’s normal update method for routine conflicts. Ask the user before rewriting pushed history or choosing between two conflicting behaviors when the spec leaves the answer open.
+
+## Autonomy
+
+The `autonomy` setting in the state block says who decides to merge. `human-merge` is the default and the only active value. `auto-merge-on-bar` is documented and off. It describes a future loop in which an agent iterates Build and Verify until every row of the plan passes, then merges itself. It would come with a cap on iterations and cost, no unaccepted `watch` rows, no merge for changes to authentication, permissions, payments, data deletion, or production infrastructure, and no edits to the bar inside the loop. Factory does not enable it. See `factory/skills/mode-factory/references/autonomy.md`.

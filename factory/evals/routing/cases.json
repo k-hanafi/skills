@@ -72,10 +72,22 @@
 		"why": "A feature that touches permissions."
 	},
 	{
+		"id": "big-search-learn",
+		"request": "Add search to the company list. Walk me through the options first, I want to understand the tradeoffs before we pick one.",
+		"expect": {"first": "spec-factory", "stop": "spec-approval"},
+		"why": "The user wants to see the options and choose the design."
+	},
+	{
 		"id": "named-spec-small",
 		"request": "Spec this: add a --max-score option to leads list.",
 		"expect": {"first": "spec-factory", "stop": "spec-approval"},
 		"why": "\"Spec this\" always gets a spec, even for a small change."
+	},
+	{
+		"id": "named-spec-verify-first",
+		"request": "Spec this: add a get_company tool to the MCP server. Start by showing me how we could prove it works.",
+		"expect": {"first": "spec-factory", "stop": "spec-approval"},
+		"why": "\"Spec this\" always gets a spec, and the user asks for verification options."
 	},
 	{
 		"id": "named-build-approved",
@@ -84,10 +96,22 @@
 		"why": "\"Build it\" stops at the open PR."
 	},
 	{
+		"id": "named-build-no-plan",
+		"request": "The spec for Postgres storage is approved at https://www.notion.so/example-postgres-spec. It has no verification plan yet. Build it.",
+		"expect": {"first": "spec-factory", "stop": "spec-approval"},
+		"why": "A spec without an approved Verification plan is not approved, so the work returns to Spec."
+	},
+	{
 		"id": "named-verify",
 		"request": "Verify PR #12.",
 		"expect": {"first": "verify-factory", "stop": "pr-verified"},
 		"why": "\"Verify this PR\" runs Verify only."
+	},
+	{
+		"id": "named-verify-plan",
+		"request": "Verify PR #12 against the Verification plan in its spec.",
+		"expect": {"first": "verify-factory", "stop": "pr-verified"},
+		"why": "\"Verify this PR\" runs Verify only and judges the PR against the plan."
 	},
 	{
 		"id": "named-babysit",
