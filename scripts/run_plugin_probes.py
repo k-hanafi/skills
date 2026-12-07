@@ -89,7 +89,14 @@ def load_probes(plugins: list[str]) -> list[dict]:
 	return found
 
 
+# Filled in by claude_install: the plugin versions in the marketplace clone at the
+# tested ref. Empty for cursor, which reads the checked-out files directly.
+REF_VERSIONS: dict[str, str] = {}
+
+
 def manifest_version(plugin: str) -> str:
+	if plugin in REF_VERSIONS:
+		return REF_VERSIONS[plugin]
 	return json.loads((ROOT / plugin / ".claude-plugin" / "plugin.json").read_text())["version"]
 
 
@@ -127,6 +134,10 @@ def claude_install(env: dict, home: Path, ref: str, plugins: list[str]) -> tuple
 	clone = home / ".claude" / "plugins" / "marketplaces" / MARKETPLACE
 	installed_sha = sh(["git", "-C", str(clone), "rev-parse", "HEAD"], env).stdout.strip()
 	print(f"marketplace clone HEAD: {installed_sha}")
+	for plugin in plugins:
+		manifest = clone / plugin / ".claude-plugin" / "plugin.json"
+		if manifest.is_file():
+			REF_VERSIONS[plugin] = json.loads(manifest.read_text())["version"]
 	if SHA40.fullmatch(ref or "") and installed_sha != ref:
 		errors.append(f"marketplace clone is at {installed_sha}, not the requested {ref}")
 	for plugin in plugins:
@@ -146,7 +157,7 @@ def claude_install(env: dict, home: Path, ref: str, plugins: list[str]) -> tuple
 		path = Path(entry["installPath"])
 		print(f"installed {plugin}@{MARKETPLACE}: version {entry['version']}, path {path}")
 		if entry["version"] != want:
-			errors.append(f"{plugin}: installed version {entry['version']} but this checkout's manifest says {want}")
+			errors.append(f"{plugin}: installed version {entry['version']} but the marketplace at the tested ref says {want}")
 		if f"/cache/{MARKETPLACE}/{plugin}/" not in str(path):
 			errors.append(f"{plugin}: install path {path} is not a marketplace cache copy")
 		info["plugins"][plugin] = {"version": entry["version"], "installPath": str(path)}
