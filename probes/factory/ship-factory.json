@@ -7,6 +7,13 @@
       "expect": [
         "^\\W*main\\W*$"
       ]
+    },
+    {
+      "id": "small-change-manifest",
+      "question": "Using only the skills available to you, use the ship-factory skill and answer from it: does a small change that was built directly, with no spec link, need a verification manifest before it is merge-ready? Reply with exactly one word: yes or no.",
+      "expect": [
+        "^\\W*no\\W*$"
+      ]
     }
   ]
 }

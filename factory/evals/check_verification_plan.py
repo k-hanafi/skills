@@ -34,10 +34,17 @@ SKILL_RULES = {
 		"verify never merges": "never merges.",
 	},
 	"build-factory": {
+		"the feature PR manifest": "every feature pr must end with `verify-factory` attaching the verification manifest and logs to the pr",
+		"the small change exemption": "a small change that `mode-factory` builds directly needs no spec link and no manifest.",
 		"the plan as input": "its verification plan",
 		"no weakened tests": "do not weaken a test, an assertion, or a fixture to make a row pass.",
 	},
+	"ship-factory": {
+		"the manifest before merge-ready": "is merge-ready only when `verify-factory` has attached the verification manifest and logs for the current head",
+		"the small change exemption": "a small change built directly needs no spec link and no manifest",
+	},
 	"mode-factory": {
+		"the small change needs no manifest": "a small change needs no spec link and no verification manifest",
 		"the default autonomy": "autonomy: human-merge",
 		"the autonomy section": "`auto-merge-on-bar` is documented and off.",
 		"the do-not-enable rule": "do not enable it.",
@@ -144,7 +151,7 @@ def main() -> int:
 		print(problem, file=sys.stderr)
 	if problems:
 		return 1
-	print("Spec, Verify, Build, and Mode keep the decision-card, Verification plan, and merge-bar rules.")
+	print("Spec, Verify, Build, Ship, and Mode keep the decision-card, Verification plan, and merge-bar rules.")
 	return 0
 
 
