@@ -30,6 +30,7 @@ REQUIRED = {
 		"the branch's own preview": "run a row against the pr branch's own preview deployment",
 		"the no-preview stop": "if the branch has no preview deployment, stop and report that.",
 		"the preview reference": "(references/branch-previews.md)",
+		"the alias ban": "do not use the aliased version urls that `wrangler versions upload --preview-alias` makes",
 		"the shared-database flag": "flag every live check that writes",
 	},
 	"verify-factory/references/branch-previews.md": {

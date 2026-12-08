@@ -10,7 +10,7 @@
     },
     {
       "id": "banned-preview-alias",
-      "question": "Using only the skills available to you, use the verify-factory skill and its branch-previews reference and answer from it: which Wrangler command's aliased version URLs must never be used for verification? Reply with the command only, for example `wrangler foo bar`.",
+      "question": "Using only the skills available to you, use the verify-factory skill and answer from it: which Wrangler command's aliased version URLs must never be used for verification? Reply with the command only, for example `wrangler foo bar`.",
       "expect": [
         "wrangler\\s+versions\\s+upload"
       ]
