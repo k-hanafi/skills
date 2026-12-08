@@ -70,4 +70,4 @@ The `autonomy` setting in the state block says who decides to merge. It has two 
 
 ## Use the harness's workers
 
-If the harness can start subagents or background workers, run a phase in one. Give it the state block and the spec link. Verify in a spec-first change runs in a separate worker with a fresh context by default. A small direct build may verify in the Build session. Otherwise, run the phase in this session.
+If the harness can start subagents or background workers, run a phase in one. Give it the state block and the spec link. Do not read the spec or the code for the worker first. It reads them itself. When the Build worker is Claude Code, follow build-factory's section for a Claude Code builder. Verify in a spec-first change runs in a separate worker with a fresh context by default. A small direct build may verify in the Build session. Otherwise, run the phase in this session.
