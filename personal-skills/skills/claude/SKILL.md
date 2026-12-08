@@ -9,7 +9,7 @@ Start Claude Code with model `opus`. Do not use another model unless the user sa
 
 Change the model by editing the `opus` value in this file.
 
-These rules apply to every caller: a Cursor Project coordinator, a Cursor cloud agent thread, Grok Bot, or any other harness. Claude does the reading, the coding, and the self-review. The caller launches it, waits, checks the result, and reports.
+These rules apply to every caller: a Cursor Project coordinator, a Cursor cloud agent thread, Grok Bot, or any other harness. Claude does the reading, the coding, the self-review, and the whole git job: commit, push, and the pull request. The caller launches it, waits, checks the result, and reports.
 
 ## One task
 
@@ -28,6 +28,21 @@ claude -p --resume <session_id> --verbose --output-format stream-json --dangerou
 Auth is the environment secret `CLAUDE_CODE_OAUTH_TOKEN`. Never print it. If it is unset, stop.
 
 On this project, a cloud agent runs that command in its own checkout. The parent does not write the code.
+
+## Preflight
+
+Before you start Claude, run these in its checkout:
+
+```bash
+gh auth status
+git push --dry-run origin HEAD:refs/heads/<branch>
+```
+
+If either fails, stop and report the missing GitHub credential. Do not start Claude and push for it.
+
+## Claude owns git
+
+Claude commits, pushes the feature branch, and opens the PR into `main` with `gh pr create`. Fixes go to the same branch and PR. Do not tell Claude "no push" or "commit only". Do not push or open the PR on its behalf.
 
 ## Launch Claude without reading first
 
@@ -49,7 +64,7 @@ Put these in the prompt:
 3. The branch to work on, and the PR target. The target is `main` unless the task says otherwise.
 4. The constraints, such as no writes to production databases.
 5. The definition of done, including the tests or checks that must pass.
-6. The ending: commit, push, open or update the PR, and report what changed, the PR link, and the `session_id`.
+6. The ending: commit, push the branch, open the PR into `main` with `gh pr create` or push to the existing PR, and report what changed, the PR link, and the `session_id`.
 
 Example:
 
@@ -59,7 +74,7 @@ Spec: <Notion URL>. Read it, including its Verification plan.
 Branch: <branch>. Open the PR against main.
 Constraints: <constraints>.
 Done when: <tests and checks>.
-When done, commit, push, open or update the PR, and reply with what you changed, the PR link, and your session_id.
+When done, commit, push the branch, open the PR into main with gh pr create (or push to the existing PR), and reply with what you changed, the PR link, and your session_id.
 ```
 
 ## Run in the foreground
@@ -81,7 +96,7 @@ Keep the `session_id` where the next caller can find it, such as the PR body or 
 The caller does only this:
 
 1. Run the tests and CI checks the task requires.
-2. Confirm the branch is pushed and the PR is open. Claude can open the PR itself.
+2. Confirm the PR exists, targets `main`, and its head is Claude's last commit: `gh pr view <branch> --json baseRefName,headRefOid`. If not, resume Claude to fix it. Do not push or open the PR yourself.
 3. Report.
 
 Do not review Claude's diff line by line or redo its reasoning. If a test or check fails, resume the session with the failure output and wait again.
