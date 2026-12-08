@@ -54,7 +54,7 @@ Each probe is a question about one skill and the answers that count as correct:
     {
       "id": "web-app-pr-target",
       "question": "Using only the skills available to you, use the build-factory skill and answer from it: when the work is a web app, which branch should the PR be opened against? Reply with the branch name only, or \"not specified\".",
-      "expect": ["^\\W*preview\\W*$"]
+      "expect": ["^\\W*main\\W*$"]
     }
   ]
 }

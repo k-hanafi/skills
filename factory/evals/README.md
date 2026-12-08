@@ -6,7 +6,9 @@ Each `check_*.py` script here checks the Factory skills and exits with a non-zer
 |---|---|
 | `check_independence.py` | a Factory skill names a skill outside `factory/skills` that isn't an optional companion, or links to a companion without pinning it to a commit. It still works after Factory moves to its own repo. |
 | `check_ship_rules.py` | `ship-factory` drops the "ship it" release rule, the human-merge rule, the autonomy-off rule, the remote-branch cleanup rule, or the merge-commit rule. |
+| `check_merge_target.py` | a skill drops the rule that every PR, a web app PR included, goes from its feature branch straight into `main`, or the rule that Verify tests the branch's own preview deployment and stops when there is none. It also fails when any Factory text or probe tells an agent to target or merge into a `preview` branch. |
 | `check_verification_plan.py` | a skill drops a rule of the interactive spec stage (decision cards, the decision log, interactive verification options), the required Verification plan, the evidence-to-head binding, the separate-verifier tiering, or the human-merge bar and the off-by-default autonomy setting. It also fails when a reference file is missing or the two `evidence-kinds.md` copies differ. |
+| `check_one_pr.py` | a skill drops the one-PR-per-spec rule, the approved-split exception with its named dependency and decision card, or the manifest format that the repository's `factory-verification` check reads (marker, json block, pending with a reason, head SHA pin). It also fails when a small change loses its exemption from the spec link and the manifest. |
 
 To add an eval, add a `check_<what>.py` script here that uses only the Python standard library and reads paths relative to `factory/`. Then add a row to this table.
 
