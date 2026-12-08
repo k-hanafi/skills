@@ -1,0 +1,19 @@
+{
+  "skill": "verify-factory",
+  "probes": [
+    {
+      "id": "no-preview-deployment",
+      "question": "Using only the skills available to you, use the verify-factory skill and answer from it: a web app PR's branch has no preview deployment. Does Verify stop and report that, or fall back to a local server? Reply with exactly one word: stop or fallback.",
+      "expect": [
+        "^\\W*stop\\W*$"
+      ]
+    },
+    {
+      "id": "banned-preview-alias",
+      "question": "Using only the skills available to you, use the verify-factory skill and its branch-previews reference and answer from it: which Wrangler command's aliased version URLs must never be used for verification? Reply with the command only, for example `wrangler foo bar`.",
+      "expect": [
+        "wrangler\\s+versions\\s+upload"
+      ]
+    }
+  ]
+}

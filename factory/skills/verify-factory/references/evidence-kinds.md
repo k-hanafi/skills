@@ -23,7 +23,7 @@ The Verification plan has one row per claim. Each row has these fields.
 - **Refactor.** Characterization tests, written first and green on the base commit. The same tests, unchanged, are green on the head. The diff touches no test files.
 - **Bug.** The repro fails on the base commit and passes on the head.
 - **Performance or hillclimb.** The agreed workload on the base commit and the head under comparable conditions, with the agreed threshold and protected cases.
-- **Live environment.** One real check against preview or production. Name the side effects and the cleanup. Review: `watch`.
+- **Live environment.** One real check against the branch's own preview deployment or against production. Name the side effects and the cleanup. A preview may share the production database, so flag a write first. Review: `watch`.
 
 ## Rules
 

@@ -19,6 +19,8 @@ Future option, not part of v1: a `factory-evidence` branch in the repository, wi
 	"head_sha": "<full SHA of the tested PR head>",
 	"base_sha": "<full SHA of the base used for negative controls>",
 	"spec": "<Notion URL>",
+	"preview_url": "<URL of the PR branch's preview deployment, or null when no row used one>",
+	"preview_commit": "<full SHA that the preview deployment was built from>",
 	"spec_revision": "<revision or date the user approved>",
 	"runner": "<agent id or session>, separate | same-session",
 	"started_at": "<time with its zone>",

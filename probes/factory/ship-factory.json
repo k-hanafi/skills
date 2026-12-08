@@ -1,0 +1,12 @@
+{
+  "skill": "ship-factory",
+  "probes": [
+    {
+      "id": "web-app-merge-target",
+      "question": "Using only the skills available to you, use the ship-factory skill and answer from it: when the user gives the go-ahead to merge a web app PR, which branch does Factory merge it into? Reply with the branch name only, or \"not specified\".",
+      "expect": [
+        "^\\W*main\\W*$"
+      ]
+    }
+  ]
+}
