@@ -1,29 +1,33 @@
 ---
 name: claude
-description: "Starts Claude Code with model opus and runs it as a thin launcher: pass the task, wait in the foreground, resume the same session for fixes, and report. Use when the user says /claude or claude, or when a Project, cloud agent, or bot hands a coding task to Claude Code."
+description: "Starts Claude Code with model claude-opus-5-5 at high effort and standard speed, and runs it as a thin launcher: pass the task, wait in the foreground, resume the same session for fixes, and report. Use when the user says /claude or claude, or when a Project, cloud agent, or bot hands a coding task to Claude Code."
 ---
 
 # Claude
 
-Start Claude Code with model `opus`. Do not use another model unless the user says so in this message.
+Start Claude Code with model `claude-opus-5-5` and effort `high`. Do not use another model or another effort unless the user says so in this message.
 
-Change the model by editing the `opus` value in this file.
+Standard speed only, never fast mode: fast mode bills usage credits at API rates. Do not pass `fastMode` in `--settings` and do not run `/fast`.
+
+Change the model or the effort by editing `claude-opus-5-5` and `high` in this file.
 
 These rules apply to every caller: a Cursor Project coordinator, a Cursor cloud agent thread, Grok Bot, or any other harness. Claude does the reading, the coding, the self-review, and the whole git job: commit, push, and the pull request. The caller launches it, waits, checks the result, and reports.
 
 ## One task
 
 ```bash
-claude -p --model opus --verbose --output-format stream-json --dangerously-skip-permissions "the task"
+claude -p --model claude-opus-5-5 --effort high --verbose --output-format stream-json --dangerously-skip-permissions "the task"
 ```
 
 Read `session_id` from the stream. A follow-up:
 
 ```bash
-claude -p --resume <session_id> --verbose --output-format stream-json --dangerously-skip-permissions "the message"
+claude -p --resume <session_id> --model claude-opus-5-5 --effort high --verbose --output-format stream-json --dangerously-skip-permissions "the message"
 ```
 
-`stream-json` needs both `-p` and `--verbose`.
+`stream-json` needs both `-p` and `--verbose`. Pass `--model` and `--effort` again on every resume, because the effort level does not carry over to a resumed session.
+
+The `init` event in the stream shows `"model":"claude-opus-5-5"` and `"fast_mode_state":"off"`. If either differs, stop and report it. The `CLAUDE_CODE_EFFORT_LEVEL` environment variable overrides `--effort`, so leave it unset.
 
 Auth is the environment secret `CLAUDE_CODE_OAUTH_TOKEN`. Never print it. If it is unset, stop.
 

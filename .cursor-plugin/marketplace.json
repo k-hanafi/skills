@@ -11,13 +11,13 @@
       "name": "personal-skills",
       "source": "./personal-skills",
       "description": "Khaled's personal skills.",
-      "version": "2.4.2"
+      "version": "2.4.3"
     },
     {
       "name": "factory",
       "source": "./factory",
       "description": "Factory: take a change through Spec, Build, Verify, and Ship.",
-      "version": "1.3.5"
+      "version": "1.3.6"
     }
   ]
 }
