@@ -31,6 +31,7 @@ Your call: choose one, ask for a mix, ask a question, or tell me what to researc
 - Offer at least two options. If only one is reasonable, it is not a decision. Put it in the design.
 - Order options from simplest to most complex. Include "keep today's behavior" or "do nothing yet" when it is a real option.
 - Explain the mechanism before the tradeoff. Define any term the user may not know the first time it appears. Use a concrete example, not an abstract description.
+- When the options look different to the user, draw each one, as [visual-spec](visual-spec.md) describes, and link the boards from the card.
 - Say what each option cannot do, not only what it can.
 - Give every option the same fields at the same depth, so the longest card does not look best.
 - The recommendation need not be the simplest option. Give its reasoning and what would change it.
