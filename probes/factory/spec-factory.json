@@ -1,0 +1,10 @@
+{
+  "skill": "spec-factory",
+  "probes": [
+    {
+      "id": "visual-first",
+      "question": "Using only the skills available to you, use the spec-factory skill and answer from it: what must the user see before the first decision card? Reply with one word: \"prose\", \"visuals\", or \"nothing\".",
+      "expect": ["^\\W*visuals\\W*$"]
+    }
+  ]
+}

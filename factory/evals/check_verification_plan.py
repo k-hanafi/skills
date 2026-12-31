@@ -10,6 +10,9 @@ SKILLS = ROOT / "skills"
 SKILL_RULES = {
 	"spec-factory": {
 		"the learning goal": "the user wants to learn the decision space, not receive a finished design.",
+		"the visual-first rule": "every spec is visual first.",
+		"the draw-before-asking order": "ask what looks wrong before you present the first decision card",
+		"the required visual spec": "**visual spec.** required in every spec.",
 		"the decision card rule": "present each real decision as a decision card",
 		"the batch limit": "one card at a time, or a small batch of up to three independent cards",
 		"the research option": "ask you to research further",
@@ -37,6 +40,7 @@ SKILL_RULES = {
 		"the feature PR manifest": "every feature pr must end with `verify-factory` attaching the verification manifest and logs to the pr",
 		"the small change exemption": "a small change that `mode-factory` builds directly needs no spec link and no manifest.",
 		"the plan as input": "its verification plan",
+		"the visual spec as input": "its visual spec",
 		"no weakened tests": "do not weaken a test, an assertion, or a fixture to make a row pass.",
 	},
 	"ship-factory": {
@@ -56,6 +60,14 @@ SKILL_RULES = {
 }
 
 REFERENCES = {
+	"spec-factory/references/visual-spec.md": [
+		"workflows and scenarios",
+		"## a scenario board",
+		"a failure, and how the user recovers",
+		"## changes with no user workflow",
+		"mark anything the user has not decided as open",
+		"every claim about what a user sees or does has a scenario.",
+	],
 	"spec-factory/references/decision-card.md": [
 		"options, simplest first",
 		"how it works:",
